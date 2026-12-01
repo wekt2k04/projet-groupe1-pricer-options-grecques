@@ -4,7 +4,7 @@
 
 **Chaque semaine.**
 
-1. Wilfried, qui détient les branches, publie `prep/sX` et la fusionne lui-même dans `main`, tests verts (ceux des sections encore commentées sont ignorés, avec leur raison), puis prévient le groupe. Dates fixes : `prep/s5` le 01/12, `prep/s6` le 02/12 et `prep/s7` le 09/12, après la séance. Une section non intégrée avant la séance arrive décommentée avec la tranche suivante : son membre n'a plus de commit à faire pour cette semaine.
+1. Wilfried, qui détient les branches, publie `prep/sX` et la fusionne lui-même dans `main`, tests verts (ceux des sections encore commentées sont ignorés, avec leur raison), puis prévient le groupe. Dates fixes : `prep/s5` le 01/12, `prep/s6` le 02/12 et `prep/s7` le 09/12, après la séance. Une section non intégrée reste commentée, et son test ignoré, tant que son membre ne l'a pas intégrée : personne ne le fait à sa place.
 2. Chaque membre fait `git pull`, crée sa branche, décommente sa section et lance son test, qui passe.
 3. Il commite à son nom, pousse et ouvre sa pull request.
 4. Un autre membre la relit et la fusionne.

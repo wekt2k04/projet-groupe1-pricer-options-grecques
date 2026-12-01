@@ -5,10 +5,10 @@
 | Code financier | `tests/test_pricing.py` | valeur de référence, identité avec le code du guide, différences finies, équation de Black-Scholes, parité sur 243 combinaisons, cas limites, entrées invalides, vectorisation, unités, Grecques numériques | 21 |
 | Données | `tests/test_data.py` | source yfinance, repli CSV, erreur explicite sans CSV, rendements et volatilités, taux continu, séances clôturées, sans réseau | 6 |
 | IA | `tests/test_ml.py` | cible sans fuite, découpage chronologique, références, métriques, test de Diebold-Mariano, LSTM NumPy identique à Keras, export et prévision | 10 |
-| Outils et rapport | `tests/test_qualite.py`, `test_verifier_rapport.py`, `test_rapport_*.py` | contrôle de pricer, relecture des chiffres du rapport, cohérence du rapport avec le README et le Gantt | 4 |
+| Outils et rapport | `tests/test_qualite.py`, `test_verifier_rapport.py`, `test_verifier_archive.py`, `test_prevision_du_jour.py`, `test_valeurs_reference.py`, `test_demo_odoo.py`, `test_rapport_*.py` | contrôle de pricer, relecture des chiffres du rapport, archive de remise, prévision du jour, annexe de référence, script de démonstration, cohérence du rapport avec le README et le Gantt | 9 |
 | Odoo | `odoo_addons/cours_derives/tests/` (`TransactionCase`) | Grecques de référence du call et du put, parité, entrées non arrondies, recalcul quand le spot change, prix avec σ prédite, bouton « Calculer », contrainte, Delta du portefeuille, courbe Delta(S), bouton de prévision (sans série, série trop courte, prévision et prix côte à côte) | 14 |
 
-Total : 41 tests pytest et 14 tests Odoo, tous réussis. Commandes : `pytest` à la racine ; `docker compose run --rm web odoo -d g1_tests -u cours_derives --test-tags /cours_derives --stop-after-init`. Chaque section intégrée par un membre a son test dédié (`docs/taches/README.md`) : il est ignoré, avec sa raison, tant que la section est commentée, et il vérifie un résultat connu dès qu'elle est intégrée.
+Total : 46 tests pytest et 14 tests Odoo, tous réussis. Commandes : `pytest` à la racine ; `docker compose run --rm web odoo -d g1_tests -u cours_derives --test-tags /cours_derives --stop-after-init`. Chaque section intégrée par un membre a son test dédié (`docs/taches/README.md`) : il est ignoré, avec sa raison, tant que la section est commentée, et il vérifie un résultat connu dès qu'elle est intégrée.
 
 **Un test doit pouvoir échouer.** On l'a vérifié en cassant volontairement une formule dans une copie du code :
 

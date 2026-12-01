@@ -35,4 +35,4 @@ Sur le call AAPL à 30 jours (S0 = 358,54, K = 359, r = 4,07 %) : σ historique 
 
 ![Bouton « Prédire la volatilité » : prix avec σ historique et avec σ prédite (docs/captures/s5_prediction.png)](../captures/s5_prediction.png){width=90%}
 
-Autres captures : `docs/captures/s4_liste_options.png` (vue liste), `s4_portefeuille_delta.png` (Delta du portefeuille), `s5_previsions_lstm.png` (historique des prévisions). Elles ont été prises sur une base de démonstration.
+Autres captures : `docs/captures/s4_liste_options.png` (vue liste), `s4_portefeuille_delta.png` (Delta du portefeuille), `s5_previsions_lstm.png` (historique des prévisions). Elles sont produites par `tools/captures_odoo.py` sur la base de démonstration créée par `tools/demo_odoo.py`.

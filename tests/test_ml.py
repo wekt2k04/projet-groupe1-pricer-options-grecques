@@ -54,6 +54,19 @@ def test_metriques():
     assert qlike(y, 2 * y) > 0
 
 
+def test_diebold_mariano():
+    """Section S6-assia : une prévision nettement meilleure est jugée significativement meilleure."""
+    exiger_section("src/ml.py", "S6-assia", "docs/taches/assia_s6.md")
+    from ml import diebold_mariano
+    rng = np.random.default_rng(3)
+    y = rng.normal(0.25, 0.05, 400)
+    bonne, mauvaise = y + rng.normal(0, 0.01, 400), y + rng.normal(0, 0.05, 400)
+    stat, p = diebold_mariano(y, bonne, mauvaise)
+    assert stat < 0 and p < 0.01                     # la bonne prévision est significativement meilleure
+    assert diebold_mariano(y, mauvaise, bonne)[0] == pytest.approx(-stat)
+    assert diebold_mariano(y, bonne, bonne) == (0.0, 1.0)   # prévisions identiques : aucune différence
+
+
 def test_lstm_numpy_cas_scalaire():
     W, U, b = np.zeros((1, 4)), np.zeros((1, 4)), np.array([0.0, 0.0, 1.0, 0.0])
     out = lstm_forward(np.ones((1, 1, 1)), W, U, b, np.ones((1, 1)), np.zeros(1))

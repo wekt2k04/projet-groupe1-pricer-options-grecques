@@ -145,8 +145,10 @@ Tests : valeur connue ; identité avec le code du guide recopié (rel 1e-12) ; p
 **Non vérifié**
 - [ ] Le fichier xlsx dans Excel / LibreOffice (formules relues par openpyxl, non recalculées).
 
-**En attente de l'accord de Wilfried**
-- [ ] Pousser `prep/s5` ; supprimer les anciennes branches `prep/s2` à `prep/s7` (locales et distantes) et `wilfried-pilotage-prep` ; fermer les PR et issues obsolètes ; passer le dépôt en privé s'il ne doit pas être public.
+**Publication**
+- [x] 01/12/2026, avec l'accord de Wilfried : `prep/s5` poussée pour la séance du 02/12 ; anciennes branches distantes `prep/s2` à `prep/s7`, `wilfried-guide-membre`, `wilfried-pilotage-prep`, `wilfried-s1-complet` et branche locale `ancien/prep-s7` supprimées (empreintes : §12) ; aucune PR ni issue ouverte à fermer. Les branches des membres, déjà fusionnées dans `main`, restent à leurs auteurs.
+- [ ] `prep/s6` (09/12) et `prep/s7` (16/12) : poussées par Wilfried le jour venu ; `prep/final` reste locale.
+- [ ] Visibilité du dépôt : public au 01/12/2026 ; à passer en privé si le groupe le décide (Wilfried).
 
 ## 9. Plan d'exécution — étapes atomiques
 
@@ -374,6 +376,7 @@ Déroulé hebdomadaire : (1) Wilfried, qui détient les branches, pousse `prep/s
 
 ## 12. Journal
 
+- **2026-12-01 (suite)** — Accord de Wilfried : `prep/s5` poussée. Branches supprimées, avec leur dernière empreinte pour les retrouver si besoin : distantes `prep/s2` 45047d0, `prep/s3` 84566fb, `prep/s4` 9532ec7, `prep/s5` 2b28ded, `prep/s6` 277eae7, `prep/s7` 6271d75, `wilfried-guide-membre` 6ebbd4d, `wilfried-pilotage-prep` da6cc72, `wilfried-s1-complet` 10a8363 ; locale `ancien/prep-s7` (6271d75).
 - **2026-12-01** — Mission « trois tranches » : réorganisation du dépôt (racine minimale, `docs/` en sous-dossiers, chemins mis à jour), 15 sections à décommenter avec leurs tests dédiés, fiches `docs/taches/`, points d'avancement S5 à S7 avec rapport et Gantt de la semaine, rapport final, archive de remise ; branches `prep/s5`, `prep/s6`, `prep/s7` construites en local et vérifiées dans un clone jetable. Rien n'est poussé.
 - **2026-11-30** — Finalisation sur `prep/final` : premier lancement réel d'Odoo (erreurs corrigées, tests Odoo verts) ; notebooks sur données réelles (yfinance), taux sans risque sourcé (^IRX), purge des séquences, test de Diebold-Mariano, résultats reproductibles hors connexion ; démonstration et captures Odoo (Playwright) ; `main` intégrée dans `prep/final`.
 - **2026-11-10** — Analyse du guide (30 pages, 10 projets) et PDF anonyme de retranscription + analyse diffusé à la classe (voir §13). Réception des supports de cours : le TP 0 `cours_derives` n'a pas les champs que suppose le code Odoo du guide. Wilfried se déclare groupe 1. Construction du lot S1 (code, 20 tests, documents, archive). Rédaction de ce fichier.

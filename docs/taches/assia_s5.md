@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Rôle de la semaine | Ingénieure IA |
-| Séance | 02/12/2026 ; la tranche `prep/s5` est fusionnée dans `main` dès la publication de la tranche (avant la séance du 02/12) |
+| Séance | 02/12/2026 ; Wilfried fusionne `prep/s5` dans `main` le mardi 01/12 ; ta PR doit être fusionnée avant la séance du mercredi 02/12 |
 | Section à intégrer | `src/ml.py`, repères `▼ SECTION S5-assia` et `▲ FIN SECTION S5-assia` |
 | Test dédié | `tests/test_ml.py::test_v1_cible_strictement_future` |
 | Message de commit | `[Assia] Jeu de données V1 sans fuite pour le LSTM (S5)` |

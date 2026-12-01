@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Rôle de la semaine | Cheffe de projet |
-| Séance | 02/12/2026 ; la tranche `prep/s5` est fusionnée dans `main` dès la publication de la tranche (avant la séance du 02/12) |
+| Séance | 02/12/2026 ; Wilfried fusionne `prep/s5` dans `main` le mardi 01/12 ; ta PR doit être fusionnée avant la séance du mercredi 02/12 |
 | Section à intégrer | `docs/rapport/07_gestion_projet.md`, repères `▼ SECTION S5-zineb` et `▲ FIN SECTION S5-zineb` |
 | Test dédié | `tests/test_rapport_organisation.py::test_organisation` |
 | Message de commit | `[Zineb] Organisation de l'équipe dans le rapport (S5)` |

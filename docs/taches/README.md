@@ -4,12 +4,12 @@
 
 **Chaque semaine.**
 
-1. Wilfried, qui détient les branches, pousse `prep/sX` ; la cheffe de projet ouvre la PR `prep/sX → main` et la fusionne quand les tests sont verts (les tests des sections encore commentées sont ignorés, avec leur raison).
+1. Wilfried, qui détient les branches, publie `prep/sX` et la fusionne lui-même dans `main`, tests verts (ceux des sections encore commentées sont ignorés, avec leur raison), puis prévient le groupe. Dates fixes : `prep/s5` le 01/12, `prep/s6` le 02/12 et `prep/s7` le 09/12, après la séance. Une section non intégrée avant la séance arrive décommentée avec la tranche suivante : son membre n'a plus de commit à faire pour cette semaine.
 2. Chaque membre fait `git pull`, crée sa branche, décommente sa section et lance son test, qui passe.
 3. Il commite à son nom, pousse et ouvre sa pull request.
 4. Un autre membre la relit et la fusionne.
 
-Le rapporteur présente le point d'avancement déjà prêt (`docs/avancement/`). Règles : jamais de commit au nom d'un autre membre ; une PR par personne et par semaine ; modifications limitées à sa section.
+Le rapporteur de la semaine télécharge le point d'avancement déjà prêt (`docs/avancement/`) la veille de la séance, le poste dans le groupe, le dépose sur le Drive du professeur et le présente. Règles : jamais de commit au nom d'un autre membre ; une PR par personne et par semaine ; modifications limitées à sa section.
 
 | Semaine | Membre (rôle) | Section | Test dédié | Rapporteur |
 |---|---|---|---|---|

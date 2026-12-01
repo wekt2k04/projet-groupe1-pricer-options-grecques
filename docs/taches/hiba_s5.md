@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Rôle de la semaine | Développeuse Odoo |
-| Séance | 02/12/2026 ; la tranche `prep/s5` est fusionnée dans `main` dès la publication de la tranche (avant la séance du 02/12) |
+| Séance | 02/12/2026 ; Wilfried fusionne `prep/s5` dans `main` le mardi 01/12 ; ta PR doit être fusionnée avant la séance du mercredi 02/12 |
 | Section à intégrer | `odoo_addons/cours_derives/models/option_greeks.py`, repères `▼ SECTION S5-hiba` et `▲ FIN SECTION S5-hiba` |
 | Test dédié | `odoo_addons/cours_derives/tests/test_option_greeks.py (test_delta_du_portefeuille)` |
 | Message de commit | `[Hiba] Delta du portefeuille dans Odoo (S5)` |

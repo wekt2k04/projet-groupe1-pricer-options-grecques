@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Rôle de la semaine | Qualité et intégration |
-| Séance | 02/12/2026 ; la tranche `prep/s5` est fusionnée dans `main` dès la publication de la tranche (avant la séance du 02/12) |
+| Séance | 02/12/2026 ; Wilfried fusionne `prep/s5` dans `main` le mardi 01/12 ; ta PR doit être fusionnée avant la séance du mercredi 02/12 |
 | Section à intégrer | `tools/qualite.py`, repères `▼ SECTION S5-fatima` et `▲ FIN SECTION S5-fatima` |
 | Test dédié | `tests/test_qualite.py::test_verifier_pricer` |
 | Message de commit | `[Fatima-ezzahraa] Contrôle automatique d'un pricer (S5)` |
@@ -50,4 +50,4 @@ L'essentiel est fait. Tu peux raffiner **à l'intérieur de ta section** (noms, 
 
 ## Tu es rapporteur de la séance du 02/12/2026
 
-Tu présentes le point d'avancement (10 minutes) et tu le remets au professeur. Il est prêt : `docs/avancement/S5_point_avancement.pdf` (sur GitHub : ouvrir le fichier, puis « Download raw file »), avec le rapport à l'état de la semaine (`docs/avancement/S5_rapport.pdf`) et le Gantt réalisé (`docs/avancement/S5_gantt_realise.png`). Relis-le avant la séance et vérifie que chaque membre a bien fusionné sa PR : le point d'avancement suppose les cinq sections intégrées.
+Tu présentes le point d'avancement (10 minutes) et tu le remets au professeur : télécharge-le la veille de la séance, poste-le dans le groupe et dépose-le sur le Drive du professeur avant la séance. Il est prêt : `docs/avancement/S5_point_avancement.pdf` (sur GitHub : ouvrir le fichier, puis « Download raw file »), avec le rapport à l'état de la semaine (`docs/avancement/S5_rapport.pdf`) et le Gantt réalisé (`docs/avancement/S5_gantt_realise.png`). Relis-le avant la séance et vérifie que chaque membre a bien fusionné sa PR : le point d'avancement suppose les cinq sections intégrées.

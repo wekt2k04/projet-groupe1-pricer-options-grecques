@@ -147,7 +147,7 @@ Tests : valeur connue ; identité avec le code du guide recopié (rel 1e-12) ; p
 
 **Publication**
 - [x] 01/12/2026, avec l'accord de Wilfried : `prep/s5` poussée pour la séance du 02/12 ; anciennes branches distantes `prep/s2` à `prep/s7`, `wilfried-guide-membre`, `wilfried-pilotage-prep`, `wilfried-s1-complet` et branche locale `ancien/prep-s7` supprimées (empreintes : §12) ; aucune PR ni issue ouverte à fermer. Les branches des membres, déjà fusionnées dans `main`, restent à leurs auteurs.
-- [ ] `prep/s6` (09/12) et `prep/s7` (16/12) : poussées par Wilfried le jour venu ; `prep/final` reste locale.
+- [ ] `prep/s6` (02/12) et `prep/s7` (09/12) : publiées et fusionnées dans `main` par Wilfried après la séance, à date fixe ; `prep/final` reste locale.
 - [ ] Visibilité du dépôt : public au 01/12/2026 ; à passer en privé si le groupe le décide (Wilfried).
 
 ## 9. Plan d'exécution — étapes atomiques
@@ -343,7 +343,7 @@ Le projet complet est sur la branche locale `prep/final` (référence, jamais po
 
 Dans chaque tranche, une section par membre est commentée, choisie selon son rôle de la semaine (rotation : tableau du README). Repères : `▼ SECTION Sx-prenom` et `▲ FIN SECTION Sx-prenom` ; code commenté par « # » en Python, texte entouré de `<!--` et `-->` en Markdown. `tests/sections.py` lit ces repères : le test dédié d'une section est ignoré, avec sa raison, tant qu'elle est commentée, et vérifie un résultat connu dès qu'elle est décommentée. Fiches, commandes et questions : `docs/taches/` ; index semaine × membre : `docs/taches/README.md`.
 
-Déroulé hebdomadaire : (1) Wilfried, qui détient les branches, pousse `prep/sX` ; la cheffe de projet ouvre la PR `prep/sX → main` et la fusionne, tests verts ; (2) chaque membre fait `git pull`, crée sa branche, décommente sa section, lance son test ; (3) il commite à son nom, pousse, ouvre sa PR ; (4) un autre membre relit et fusionne. Chaque tranche contient son point d'avancement PDF, le rapport PDF et le Gantt réalisé à l'état de la semaine (`docs/avancement/`). Claude ne commite jamais sous le nom d'un autre membre ; il ne réécrit pas une tranche publiée, il ajoute un commit.
+Déroulé hebdomadaire : (1) Wilfried, qui détient les branches, pousse `prep/sX` et la fusionne lui-même dans `main`, tests verts, à date fixe (`prep/s5` le 01/12, `prep/s6` le 02/12, `prep/s7` le 09/12, après la séance), puis prévient le groupe ; une section non intégrée avant la séance arrive décommentée avec la tranche suivante ; (2) chaque membre fait `git pull`, crée sa branche, décommente sa section, lance son test ; (3) il commite à son nom, pousse, ouvre sa PR ; (4) un autre membre relit et fusionne ; (5) la veille de la séance, le rapporteur télécharge le point d'avancement, le poste dans le groupe et le dépose sur le Drive du professeur. Chaque tranche contient son point d'avancement PDF, le rapport PDF et le Gantt réalisé à l'état de la semaine (`docs/avancement/`). Claude ne commite jamais sous le nom d'un autre membre ; il ne réécrit pas une tranche publiée, il ajoute un commit.
 
 ## 10. Pièges connus
 
@@ -376,6 +376,7 @@ Déroulé hebdomadaire : (1) Wilfried, qui détient les branches, pousse `prep/s
 
 ## 12. Journal
 
+- **2026-12-01 (décision)** — Wilfried fusionne lui-même chaque tranche dans `main` à date fixe (01/12, 02/12, 09/12) et prévient le groupe ; chacun reste responsable de sa section : une section non intégrée avant la séance arrive décommentée avec la tranche suivante. Le rapporteur poste le point d'avancement dans le groupe et le dépose sur le Drive du professeur la veille de la séance.
 - **2026-12-01 (suite)** — Accord de Wilfried : `prep/s5` poussée. Branches supprimées, avec leur dernière empreinte pour les retrouver si besoin : distantes `prep/s2` 45047d0, `prep/s3` 84566fb, `prep/s4` 9532ec7, `prep/s5` 2b28ded, `prep/s6` 277eae7, `prep/s7` 6271d75, `wilfried-guide-membre` 6ebbd4d, `wilfried-pilotage-prep` da6cc72, `wilfried-s1-complet` 10a8363 ; locale `ancien/prep-s7` (6271d75).
 - **2026-12-01** — Mission « trois tranches » : réorganisation du dépôt (racine minimale, `docs/` en sous-dossiers, chemins mis à jour), 15 sections à décommenter avec leurs tests dédiés, fiches `docs/taches/`, points d'avancement S5 à S7 avec rapport et Gantt de la semaine, rapport final, archive de remise ; branches `prep/s5`, `prep/s6`, `prep/s7` construites en local et vérifiées dans un clone jetable. Rien n'est poussé.
 - **2026-11-30** — Finalisation sur `prep/final` : premier lancement réel d'Odoo (erreurs corrigées, tests Odoo verts) ; notebooks sur données réelles (yfinance), taux sans risque sourcé (^IRX), purge des séquences, test de Diebold-Mariano, résultats reproductibles hors connexion ; démonstration et captures Odoo (Playwright) ; `main` intégrée dans `prep/final`.

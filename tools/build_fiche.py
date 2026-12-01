@@ -140,7 +140,7 @@ refs = ["Black, F. et Scholes, M. (1973). The Pricing of Options and Corporate L
         "ENSA Safi, cours <i>Produits dérivés et théorie du portefeuille</i>, chapitre 2, et guide des projets intégrateurs."]
 st += [KeepTogether([H("8. Références")] + [Paragraph(f"[{i}] {r}", S["r"]) for i, r in enumerate(refs, 1)])]
 
-out = str(pathlib.Path(__file__).resolve().parent.parent / "docs" / "fiche_lecture.pdf")
+out = str(pathlib.Path(__file__).resolve().parent.parent / "docs" / "cadrage" / "fiche_lecture.pdf")
 SimpleDocTemplate(out, pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm, bottomMargin=2 * cm,
                   title="Fiche de lecture - Groupe 1 - Pricer d'Options et Grecques", author="").build(
     st, onFirstPage=footer, onLaterPages=footer)

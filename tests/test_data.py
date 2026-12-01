@@ -10,6 +10,22 @@ from data import (historical_volatility, load_prices, load_prices_info, log_retu
                   rolling_realized_vol)
 
 
+def test_taux_continu_et_seances_cloturees():
+    """Section S5-wilfried : r = ln(1 + y) et retrait de la séance du jour."""
+    from sections import exiger_section
+    exiger_section("src/data.py", "S5-wilfried", "docs/taches/wilfried_s5.md")
+    from data import seances_cloturees, taux_continu
+    assert taux_continu(0.04147) == pytest.approx(0.040633, abs=1e-6)            # ^IRX du cas AAPL
+    assert taux_continu(np.exp(0.05) - 1) == pytest.approx(0.05)                 # aller-retour exact
+    assert np.allclose(taux_continu([0.0, 0.10]), [0.0, np.log(1.1)])
+    with pytest.raises(ValueError):
+        taux_continu(-1.5)
+    px = pd.Series([1.0, 2.0, 3.0], index=pd.to_datetime(["2026-11-25", "2026-11-27", "2026-11-30"]))
+    garde = seances_cloturees(px, aujourd_hui="2026-11-30")
+    assert list(garde.index.strftime("%Y-%m-%d")) == ["2026-11-25", "2026-11-27"]  # le cours du 30/11 est en séance
+    assert len(seances_cloturees(px, aujourd_hui="2026-12-01")) == 3
+
+
 def _faux_yfinance(monkeypatch, download):
     mod = types.ModuleType("yfinance")
     mod.download = download

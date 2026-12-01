@@ -1,7 +1,7 @@
 """Black-Scholes : prix et Grecques d'une option européenne sans dividende.
 
 Fonctions financières pures, sans dépendance Odoo (annexe A du guide).
-Conventions communes : voir CONVENTIONS.md
+Conventions communes : voir docs/cadrage/CONVENTIONS.md
     T en années, sigma annualisée en décimal, r en taux continu.
 
 SciPy est facultatif : sans lui (conteneur Odoo standard), la loi normale

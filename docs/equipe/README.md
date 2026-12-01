@@ -4,12 +4,12 @@ Le guide note la discipline Git : **au moins un commit par semaine et par membre
 
 ## Ce qu'il faut faire
 
-Créer **ton** fichier `docs/membres/<prenom>.md` (exemple : `docs/membres/hiba.md`) en recopiant le modèle ci-dessous et en le complétant. Chacun écrit dans son propre fichier, donc personne n'entre en conflit avec les autres.
+Créer **ton** fichier `docs/equipe/<prenom>.md` (exemple : `docs/equipe/hiba.md`) en recopiant le modèle ci-dessous et en le complétant. Chacun écrit dans son propre fichier, donc personne n'entre en conflit avec les autres.
 
 ### Option A, sans rien installer : depuis le site GitHub
 
 1. Accepter l'invitation au dépôt (e-mail de GitHub ou https://github.com/notifications).
-2. Ouvrir le dépôt, aller dans `docs/membres/`, cliquer sur **Add file › Create new file**.
+2. Ouvrir le dépôt, aller dans `docs/equipe/`, cliquer sur **Add file › Create new file**.
 3. Nom du fichier : `<prenom>.md`. Coller le modèle et le compléter.
 4. Message de commit : `[Prénom] Ajout de ma fiche membre`. Choisir **Commit directly to the main branch**, puis valider.
 
@@ -18,8 +18,8 @@ Créer **ton** fichier `docs/membres/<prenom>.md` (exemple : `docs/membres/hiba.
 ```bash
 git clone https://github.com/wekt2k04/projet-groupe1-pricer-options-grecques.git
 cd projet-groupe1-pricer-options-grecques
-# créer docs/membres/<prenom>.md avec le modèle ci-dessous
-git add docs/membres/<prenom>.md
+# créer docs/equipe/<prenom>.md avec le modèle ci-dessous
+git add docs/equipe/<prenom>.md
 git commit -m "[Prénom] Ajout de ma fiche membre"
 git push
 ```

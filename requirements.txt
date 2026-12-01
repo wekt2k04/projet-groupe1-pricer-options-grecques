@@ -3,8 +3,10 @@ numpy>=1.26
 scipy>=1.11
 pandas>=2.1
 matplotlib>=3.8
-yfinance>=0.2.40
+openpyxl>=3.1            # Gantt (docs/gantt/gantt_source.xlsx)
+yfinance>=0.2.40         # données AAPL et ^IRX
 pytest>=8.0
-scikit-learn>=1.4        # MinMaxScaler, métriques
-tensorflow>=2.16         # LSTM (Keras) : à installer en S3
-arch>=7.0                # référence GARCH pour comparer le LSTM
+tensorflow>=2.15         # entraînement du LSTM (notebook 03) ; Odoo n'en a pas besoin (inférence NumPy)
+arch>=7.0                # GARCH(1,1), référence du LSTM
+jupyter                  # exécution des notebooks (nbconvert, ipykernel)
+playwright               # facultatif : captures d'écran d'Odoo (tools/captures_odoo.py), avec le Chrome du poste

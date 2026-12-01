@@ -14,7 +14,7 @@ Document du Groupe 1. Il ne remplace pas le guide du professeur : il dit, pour n
  LSTM : prédit la volatilité de demain ──► on compare le prix avec σ historique et avec σ prédite
 ```
 
-Notre sujet est le projet « socle » : les groupes 4, 5, 6, 7 et 9 appellent `bs_price` et `greeks`. Notre signature est donc un contrat : `bs_price(S, K, T, r, sigma, kind)` et `greeks(...)` qui renvoie `{delta, gamma, vega, theta, rho}`. On ne la change pas sans prévenir les autres groupes, et les conventions d'unités sont fixées dans `CONVENTIONS.md`.
+Notre sujet est le projet « socle » : les groupes 4, 5, 6, 7 et 9 appellent `bs_price` et `greeks`. Notre signature est donc un contrat : `bs_price(S, K, T, r, sigma, kind)` et `greeks(...)` qui renvoie `{delta, gamma, vega, theta, rho}`. On ne la change pas sans prévenir les autres groupes, et les conventions d'unités sont fixées dans `docs/cadrage/CONVENTIONS.md`.
 
 ## 2. Les cinq paramètres, et les erreurs qu'ils provoquent
 
@@ -87,7 +87,7 @@ Un test supplémentaire compare notre code au code du guide recopié tel quel : 
 | `tests/test_pricing.py` | 20 tests pytest | voir §5 |
 | `tests/test_data.py` | 5 tests sans réseau (yfinance remplacé par un faux module) | source des données, repli CSV |
 
-Volatilité historique : `σ = écart-type(r_t) × √252`, avec `r_t = ln(S_t/S_{t−1})`. On annualise avec 252 jours de bourse, alors que `T` se compte en jours calendaires / 365 : ce décalage est un choix assumé, écrit dans `CONVENTIONS.md`.
+Volatilité historique : `σ = écart-type(r_t) × √252`, avec `r_t = ln(S_t/S_{t−1})`. On annualise avec 252 jours de bourse, alors que `T` se compte en jours calendaires / 365 : ce décalage est un choix assumé, écrit dans `docs/cadrage/CONVENTIONS.md`.
 
 ## 7. Odoo : ce qu'il faut comprendre avant de coder (S3 à S5)
 
@@ -99,7 +99,7 @@ Volatilité historique : `σ = écart-type(r_t) × √252`, avec `r_t = ln(S_t/S
 
 **Le conteneur Odoo n'a pas nos bibliothèques.** D'où `pricing.py` sans SciPy. Pour le LSTM, TensorFlow ne sera pas dans l'image : on entraîne hors Odoo, et Odoo ne fait que de l'inférence via un modèle exporté ou un petit service. Décision à prendre en S4.
 
-**Noms de champs (décision S1)** : on garde ceux de notre module (`type`, `S0`, `K`, `T`, `r`, `sigma`), voir `CONVENTIONS.md`. Les groupes 4 et 7 étendent aussi `cours.option` : on leur communique ce choix.
+**Noms de champs (décision S1)** : on garde ceux de notre module (`type`, `S0`, `K`, `T`, `r`, `sigma`), voir `docs/cadrage/CONVENTIONS.md`. Les groupes 4 et 7 étendent aussi `cours.option` : on leur communique ce choix.
 
 ## 8. Le LSTM de volatilité : ce que le guide ne dit pas
 
@@ -123,7 +123,7 @@ Volatilité historique : `σ = écart-type(r_t) × √252`, avec `r_t = ln(S_t/S
 | Pourquoi Gamma et Vega sont-ils égaux pour call et put ? | Par la parité : `C − P = S − K·e^(−rT)` est linéaire en S et indépendant de σ. |
 | Que se passe-t-il si `T = 0` ou `σ = 0` ? | Le prix devient la valeur intrinsèque (actualisée) ; Gamma et Vega valent 0 ; aucune division par zéro. |
 | Comment validez-vous les Grecques ? | Différences finies, parité, équation de Black-Scholes, comparaison au code du guide (§5). |
-| Pourquoi 252 jours pour σ et 365 pour T ? | Les rendements sont observés les jours de bourse ; les échéances se comptent en jours calendaires. Choix documenté dans `CONVENTIONS.md`. |
+| Pourquoi 252 jours pour σ et 365 pour T ? | Les rendements sont observés les jours de bourse ; les échéances se comptent en jours calendaires. Choix documenté dans `docs/cadrage/CONVENTIONS.md`. |
 | Votre LSTM bat-il la persistance ? | On présente persistance, EWMA et GARCH comme références, avec RMSE et QLIKE ; la réponse est dans le tableau de résultats, quelle qu'elle soit. |
 | Quelles sont les limites de Black-Scholes ? | σ constante (alors que le smile montre le contraire), pas de sauts, pas de dividendes, taux constant, option européenne, marché sans frottements. |
 | Pourquoi σ historique ≠ σ implicite ? | La première regarde le passé ; la seconde est déduite du prix de marché et regarde l'avenir (projet 7). |

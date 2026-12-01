@@ -17,8 +17,11 @@ Module pédagogique du chapitre 2 (ENSA Safi, GIIA) :
     'data': [
         'security/ir.model.access.csv',
         'views/derives_views.xml',
-        'views/portefeuille_views.xml',
+        'views/portefeuille_views.xml',      # avant les vues héritées : elles étendent le formulaire du portefeuille
+        'views/option_greeks_views.xml',
+        'views/option_point_views.xml',
         'views/menus.xml',
+        'views/vol_prediction_views.xml',
     ],
     'demo': ['demo/demo.xml'],
     'application': True,

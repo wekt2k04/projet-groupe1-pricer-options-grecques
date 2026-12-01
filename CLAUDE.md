@@ -10,15 +10,15 @@ Fichier de pilotage du projet : ce qui est fait, ce qui reste à faire, qui le f
 ## 0. Reprise d'une session Claude en 6 gestes
 
 0. Identifier l'utilisateur de la session (lui demander son prénom s'il ne l'a pas donné) : identité Git, attribution et accord avant de pousser en dépendent (§11).
-1. Lire ce fichier, puis `docs/COMPRENDRE.md` (explications destinées à l'équipe).
-2. Lancer `pytest` à la racine : **25 tests, tous verts** attendus (20 dans `tests/test_pricing.py`, 5 dans `tests/test_data.py`). Sinon, corriger avant tout le reste.
+1. Lire ce fichier, puis `docs/comprendre/COMPRENDRE.md` (explications destinées à l'équipe) et `docs/taches/README.md` (travail de la semaine).
+2. Lancer `pytest` à la racine : sur `prep/final`, **46 tests, tous verts** ; sur `main` ou une tranche, les tests des sections encore commentées sont ignorés (« skipped ») avec leur raison, aucun ne doit échouer. Sinon, corriger avant tout le reste.
 3. Lire §8 (état) et §9 (plan en étapes atomiques) ; reprendre à la première case non cochée de §9.
 4. Réclamer les bloquants de §9.0 à leur détenteur (colonne « Détenu par »).
 5. Avant de terminer : procédure P6 de §9.9 (mettre à jour §8, §9, §12).
 
 **Vocabulaire.** `[x]` : fait **et** prouvé (commande ou fichier cité) ; `[ ]` : à faire ; « proposé » : choix de Claude non validé par le groupe ; « à trancher » : choix ouvert, avec un défaut écrit ; « défaut appliqué » : défaut retenu faute de réponse, consigné en §5 ; « non vérifié » : écrit mais jamais exécuté.
 
-**Sources de vérité, par ordre de priorité** : tests (`tests/`) > `CONVENTIONS.md` > ce fichier > `README.md` > `docs/`. Une contradiction se corrige dans le fichier de rang inférieur.
+**Sources de vérité, par ordre de priorité** : tests (`tests/`) > `docs/cadrage/CONVENTIONS.md` > ce fichier > `README.md` > `docs/`. Une contradiction se corrige dans le fichier de rang inférieur.
 
 **Si l'utilisateur de la session est injoignable** : appliquer le défaut écrit, le consigner en §5, continuer. Jamais sans son accord explicite : pousser, fusionner, écrire le nom d'un autre étudiant, contacter un autre groupe ou le professeur.
 
@@ -99,30 +99,27 @@ Fournis par Wilfried, **hors dépôt** : `chap2.pdf` (cours), `TD2_Produits_deri
 
 ## 6. Arborescence du dépôt et rôle de chaque fichier
 
-| Chemin | Contenu | État |
-|---|---|---|
-| `src/pricing.py` | `N`, `phi`, `bs_price`, `greeks`, `put_call_parity_gap` ; scalaires et tableaux NumPy | fait, testé |
-| `src/data.py` | `load_prices_info` (yfinance puis CSV de repli, renvoie aussi la source `"yfinance"` ou `"csv"`), `load_prices` (même contrat qu'en S1), `simulate_gbm_prices` (graine 42), `log_returns`, `historical_volatility`, `rolling_realized_vol` | fait, testé hors réseau |
-| `src/ml.py` | jeux de données V0/V1, références (persistance, EWMA, GARCH), métriques RMSE/QLIKE, LSTM en NumPy, export/inférence | prêt sur `prep/s3` (Hiba) |
-| `tests/test_pricing.py` | 20 tests pytest | fait, verts |
-| `tests/test_data.py` | 5 tests sans réseau (faux module yfinance) : source yfinance, repli CSV, erreur sans CSV, contrat de `load_prices`, rendements et volatilités | fait, verts |
-| `pytest.ini` | `pythonpath = src` : les tests importent `from pricing import …` ; Odoo importe aussi `pricing` via `PYTHONPATH` | fait |
-| extensions de `cours_derives` | `models/option_greeks.py` (S3), `option_point.py` (S4), `vol_prediction.py` (S5), vues, droits, `tests/` (13 tests Odoo) | prêtes sur `prep/s3` à `prep/s5`, **jamais exécutées dans Odoo** |
-| `notebooks/` | `01_donnees`, `02_modele_python` (`prep/s2`), `03_ia` (`prep/s4`) | prêts ; exécutés par Claude sur données **simulées**, à ré-exécuter sur données réelles |
-| `docs/fiche_lecture.pdf` | fiche de lecture Phase 0, 2 pages : formules, Grecques, volatilité, LSTM, **lien avec le TP 0**, **algorithme Python**, 6 références, noms des 5 membres | fait (11/11) |
-| `docs/gantt_previsionnel.png`, `docs/gantt_source.xlsx` | Gantt S1-S7, 21 tâches, 6 phases, jalons ; xlsx avec grille Prévu et grille Réalisé pilotées par des formules | fait |
-| `docs/gantt_realise.png` | Gantt réalisé (**livrable final obligatoire**) | à produire en S4 puis S7 |
-| `docs/schema_bdd.png` | extension de `cours.option` + `cours.vol.serie` + `cours.vol.prediction` | fait (version S1) |
-| `docs/COMPRENDRE.md` | ce que l'équipe doit comprendre, valeurs de référence, 10 questions de soutenance | fait |
-| `docs/MATIERE.md` | la matière dans son ensemble : dérivés, binomial, Black-Scholes, volatilité, portefeuille, CAPM, carte des 10 projets, Odoo, IA, formulaire, pièges ; parties « hors supports » signalées | fait |
-| `docs/mini_cr_S1.md` | brouillon du mini-compte rendu S1 (cases à cocher) | fait ; à reporter dans le modèle du professeur |
-| `docs/rapport/` | sources du rapport | vide |
-| `tools/build_fiche.py`, `tools/build_gantt.py`, `tools/build_schema.py` | régénèrent les documents de `docs/` (Gantt : responsables, durées, jalons, feuille « Rôles ») | fait |
-| `odoo_addons/cours_derives/` | module réel du TP 0, installé sans erreur dans la base Docker `groupe1` | fait (11/11) |
-| `Dockerfile.odoo` | `odoo:17.0` + `python3-numpy` : le module peut importer `src/pricing.py` (vérifié : 10,4506) | fait (11/11) |
-| `CONVENTIONS.md`, `README.md`, `requirements.txt`, `docker-compose.yml`, `.gitignore` | voir §5 | faits |
+Racine minimale : `README.md` (projet terminé), `CLAUDE.md`, `requirements.txt`, `pytest.ini`, `docker-compose.yml`, `Dockerfile.odoo`, puis `src/`, `tests/`, `notebooks/`, `odoo_addons/`, `tools/`, `data/`, `models/`, `docs/`. Plan de `docs/` : `docs/README.md`.
 
-Régénérer les documents : `python tools/build_fiche.py`, `python tools/build_gantt.py`, `python tools/build_schema.py` (matplotlib seul, plus besoin de Graphviz ; polices DejaVu de matplotlib si `/usr/share/fonts/truetype/dejavu/` est absent).
+| Chemin | Contenu |
+|---|---|
+| `src/pricing.py` | `N`, `phi`, `bs_price`, `greeks`, `put_call_parity_gap`, `grecques_numeriques` (section S6-wilfried) |
+| `src/data.py` | `load_prices_info`, `load_prices`, `simulate_gbm_prices`, `log_returns`, `historical_volatility`, `rolling_realized_vol`, `taux_continu` et `seances_cloturees` (section S5-wilfried) |
+| `src/ml.py` | jeux V0 et V1 (`make_dataset_v1` : section S5-assia), découpage, normalisation, références (persistance, EWMA, GARCH), RMSE, QLIKE, `diebold_mariano` (section S6-assia), LSTM en NumPy, export et `predict_vol` |
+| `tests/` | `sections.py` (repères des sections à décommenter), tests du code, des outils et de la cohérence du rapport : 46 tests |
+| `notebooks/` | `01_donnees`, `02_modele_python`, `03_ia` : exécutés sur données réelles (yfinance, 30/11/2026), données figées dans `data/*_fallback.csv` |
+| `odoo_addons/cours_derives/` | module du TP 0 étendu : `option_greeks.py` (sections S5-hiba et S6-hiba), `option_point.py`, `vol_prediction.py`, vues, droits, 14 tests Odoo |
+| `models/lstm_vol.npz` | poids du LSTM V1 (inférence NumPy dans Odoo) |
+| `tools/` | `build_rapport.py`, `build_avancement.py`, `build_gantt.py`, `build_gantt_realise.py`, `build_schema.py`, `build_fiche.py`, `build_archive.py`, `valeurs_reference.py`, `qualite.py`, `verifier_rapport.py`, `verifier_archive.py`, `prevision_du_jour.py`, `demo_odoo.py`, `captures_odoo.py` |
+| `docs/rapport/` | sections `01` à `08`, `rapport_final.pdf` |
+| `docs/avancement/` | points d'avancement S1, S2, S5, S6, S7 (S5 à S7 : Markdown, PDF, rapport et Gantt de la semaine) |
+| `docs/gantt/` | Gantt prévisionnel, Gantt réalisé, `gantt_source.xlsx` (colonnes réelles H, I, J) |
+| `docs/taches/` | une fiche par membre et par semaine, index `README.md` |
+| `docs/cadrage/` | fiche de lecture, schéma de la S1, `CONVENTIONS.md` |
+| `docs/comprendre/` | `COMPRENDRE.md`, `MATIERE.md` |
+| `docs/figures/`, `docs/captures/`, `docs/soutenance/`, `docs/equipe/`, `docs/remise/`, `docs/archives/` | figures et CSV des notebooks, captures Odoo, plan de soutenance, fiches membres, archive de remise, ancienne méthode |
+
+Régénérer les documents : `python tools/build_rapport.py`, `python tools/build_avancement.py S7`, `python tools/build_gantt_realise.py`, `python tools/build_schema.py`, `python tools/valeurs_reference.py`, `python tools/build_archive.py` (pandoc et xelatex pour les PDF ; police Cambria). Attention : `tools/build_gantt.py` recrée `gantt_source.xlsx` et efface les colonnes réelles.
 
 ## 7. Contrat de `src/pricing.py`
 
@@ -137,30 +134,23 @@ Valeurs de référence (S = K = 100, T = 1, r = 5 %, σ = 20 %) : call 10,4506 ;
 
 Tests : valeur connue ; identité avec le code du guide recopié (rel 1e-12) ; parité sur 243 combinaisons ; différences finies pour les cinq Grecques ; équation de Black-Scholes `Theta + ½σ²S²Γ + rSΔ − rV = 0` ; relations call/put ; limites ; cas dégénérés ; entrées invalides ; vectorisation ; unités ; `N` face à SciPy et à `math.erf` ; volatilité historique sur GBM simulé. `tests/test_data.py` : source yfinance, repli CSV, erreur sans CSV, contrat de `load_prices`, rendements et volatilités, sans réseau.
 
-## 8. État d'avancement (10/11/2026, soir)
+## 8. État d'avancement (01/12/2026)
 
-**Fait**
-- [x] Dépôt local construit selon l'annexe A, 20 tests pytest verts (25 depuis S2-03), archive `projet-groupe1.zip` livrée à Wilfried.
-- [x] Pricer Black-Scholes et Grecques (au-delà du guide : cas limites, validation, unités alternatives, repli sans SciPy).
-- [x] Fiche de lecture, Gantt prévisionnel (png + xlsx), schéma de base de données, README, CONVENTIONS, docker-compose, brouillon du mini-compte rendu S1, `docs/COMPRENDRE.md`.
-- [x] Syntaxe de `docker-compose.yml` validée (`docker compose config`).
-- [x] Dépôt GitHub privé `wekt2k04/projet-groupe1-pricer-options-grecques` créé par Wilfried (S1-01), rattaché à Claude ; `.gitignore` laisse passer `data/*_fallback.csv`.
-- [x] §9 réécrit en étapes atomiques (identifiant, responsable, commandes, preuve, repli).
-- [x] `docs/MATIERE.md` : la matière dans son ensemble, tirée du chapitre 2, des TD 2 et 3, du TP Odoo et du notebook de révision.
-- [x] S2-03 en avance : `load_prices_info` et `tests/test_data.py` ; 25 tests verts.
-- [x] **Travail S2 à S7 préparé le 11/11/2026** sur `prep/s2` … `prep/s7` (§9.10) : notebooks, extension Odoo, LSTM et export, Gantt réalisé, rapport en sections, plan de soutenance ; 34 tests pytest verts sur `prep/s5`.
+**Fait et vérifié par exécution (30/11 et 01/12/2026, poste de Wilfried)**
+- [x] Projet complet sur la branche locale `prep/final` : 46 tests pytest et 14 tests Odoo verts ; module installé et testé dans Odoo 17 (Docker) ; notebooks exécutés sur données réelles (yfinance) ; rapport final PDF, Gantt réalisé, archive de remise contrôlée.
+- [x] Erreurs trouvées en exécutant Odoo et corrigées : sélecteur de vue `string` refusé par Odoo 17 ; ordre des vues dans le manifeste (une vue héritée chargée avant la vue qu'elle étend échoue sur une base neuve, pas lors d'une mise à jour) ; `digits` sur un champ arrondit la valeur stockée (T, puis `r` et `sigma` du TP 0), test dédié ajouté.
+- [x] Dépôt réorganisé : racine minimale, documents rangés sous `docs/` ; `Finance.pdf` (guide du professeur) et la retranscription diffusée à la classe sortis du dépôt (journal : `_Archives/FIN/journal.md`).
+- [x] Découpage en trois tranches cumulatives `prep/s5` ⊂ `prep/s6` ⊂ `prep/s7` (§9.10), une section commentée par membre et par tranche, test dédié ignoré tant qu'elle est commentée ; décommentages simulés dans un clone jetable.
 
-**Non vérifié (à ne pas affirmer comme acquis)**
-- [ ] Démarrage réel d'Odoo avec ce `docker-compose.yml` ; import de `pricing` via `PYTHONPATH=/mnt/finance_src` dans le conteneur.
-- [ ] `yfinance` (réseau Yahoo non joignable depuis l'environnement de Claude) ; `requirements.txt` complet (TensorFlow selon la version de Python).
-- [ ] Le fichier xlsx dans Excel / LibreOffice (formules `IF/AND` relues, non recalculées).
+**Non vérifié**
+- [ ] Le fichier xlsx dans Excel / LibreOffice (formules relues par openpyxl, non recalculées).
 
-**Pas encore fait**
-- [ ] Protection de `main` (des commits ont été poussés directement le 11/11) ; inviter Zineb (`elamrani-zineb`) ; relire et fusionner les PR des fiches membres.
-- [ ] Intégration semaine par semaine du travail préparé, par chaque membre à son nom (§9.10).
-- [ ] Mini-compte rendu au format du professeur.
+**En attente de l'accord de Wilfried**
+- [ ] Pousser `prep/s5` ; supprimer les anciennes branches `prep/s2` à `prep/s7` (locales et distantes) et `wilfried-pilotage-prep` ; fermer les PR et issues obsolètes ; passer le dépôt en privé s'il ne doit pas être public.
 
 ## 9. Plan d'exécution — étapes atomiques
+
+**Statut.** Les §9.1 à §9.9 sont le plan initial du 10/11, conservé pour l'historique (anciens chemins de fichiers). La méthode en vigueur depuis le 01/12/2026 est celle du §9.10.
 
 **Mode d'emploi.** Chaque étape a un identifiant, un responsable, des prérequis, les commandes ou fichiers exacts, une **Preuve** (ce qu'il faut montrer avant de cocher) et, quand c'est utile, un **Repli**. On ne coche une étape qu'avec sa preuve. Une étape aboutit à un commit au message `[Prénom] verbe + objet`. Rôles : **CP** chef de projet, **QD** quant / data, **DO** développeur Odoo, **IA** ingénieur IA, **QI** qualité et intégration (attribution à faire, §9.0). **Claude** exécute ce qui l'est dans son environnement ; ce qui exige l'ordinateur de Wilfried, un réseau libre, Docker ou la présence d'un membre est marqué **[Wilfried]** ou **[membre]**. Une étape de la semaine N+1 ne démarre qu'après la preuve de la semaine N, sauf mention de parallélisme (la préparation des données de l'IA démarre en S3).
 
@@ -204,7 +194,7 @@ Tests : valeur connue ; identité avec le code du guide recopié (rel 1e-12) ; p
   git push -u origin main
   ```
   Ne jamais utiliser l'e-mail personnel de Wilfried : l'identité à employer est son adresse anonyme GitHub (§11). Preuve : `git ls-remote origin` liste `refs/heads/main` ; la page GitHub affiche les dossiers `src`, `tests`, `docs`.
-- [ ] **S1-04 Contrôle sur GitHub** — Claude ou membre. Le README s'affiche, `docs/COMPRENDRE.md` s'ouvre depuis le lien, les images `docs/*.png` s'affichent, aucun `.venv` ni `__pycache__`. Preuve : liste des anomalies, vide si tout va bien.
+- [ ] **S1-04 Contrôle sur GitHub** — Claude ou membre. Le README s'affiche, `docs/comprendre/COMPRENDRE.md` s'ouvre depuis le lien, les images `docs/*.png` s'affichent, aucun `.venv` ni `__pycache__`. Preuve : liste des anomalies, vide si tout va bien.
 - [ ] **S1-05 Réglages du dépôt** — [Wilfried]. (a) Settings → Branches → règle sur `main` : exiger une pull request et 1 approbation ; si l'offre GitHub l'interdit pour un dépôt privé, écrire la règle d'équipe dans le README (déjà fait) et la respecter. (b) Topics : `black-scholes`, `options-pricing`, `greeks`, `odoo`, `python`, `lstm`, `volatility-forecasting`, `quantitative-finance`. (c) Ajouter le professeur en lecture dès B6. Faire (a) **après** S1-03.
 - [ ] **S1-06 Odoo lancé et capture** — [membre] avec Docker. `docker compose up -d`, ouvrir `http://localhost:8069`, créer la base `mabase` (celle que suppose la commande de test du compose), activer le mode développeur (Réglages, bas de page, ou `?debug=1` dans l'URL), ouvrir **Applications**. Si le port 8069 est pris : `"8070:8069"` dans le compose. Preuve : capture `docs/captures/s1_odoo_applications.png` (créer le dossier). Ce que la capture prouve : Docker et Odoo démarrent, ce qui ferme la ligne « Non vérifié » du §8 pour le démarrage seulement, pas pour l'import de `pricing`.
 - [ ] **S1-07 Un commit nominatif par membre** — chacun. Branche `<prenom>-role-s1`, modifier **sa propre ligne** du tableau « Équipe et rôles » du README, `git push`, ouvrir une PR vers `main`, relue par un autre membre. Preuve : PR fusionnée avec le prénom dans le message. Cette PR satisfait « 1 commit par semaine et par étudiant » pour la S1.
@@ -218,7 +208,7 @@ Tests : valeur connue ; identité avec le code du guide recopié (rel 1e-12) ; p
 |---|---|---|
 | 0 – 1 | Projet 1, rôle de socle pour les groupes 4, 5, 6, 7, 9 | `README.md` |
 | 1 – 3 | Dépôt, discipline Git, équipe | page GitHub, historique des commits |
-| 3 – 5 | Schéma de base de données et décision d'étendre `cours.option` avec de nouveaux champs | `docs/schema_bdd.png`, `docs/COMPRENDRE.md` §7 |
+| 3 – 5 | Schéma de base de données et décision d'étendre `cours.option` avec de nouveaux champs | `docs/schema_bdd.png`, `docs/comprendre/COMPRENDRE.md` §7 |
 | 5 – 7 | Pricer en avance : `pytest` à 20 réussites, valeurs de référence (call 10,4506, Delta 0,6368) | terminal |
 | 7 – 8 | Gantt prévisionnel, jalons S4 et S7 | `docs/gantt_previsionnel.png` |
 | 8 – 10 | Questions au professeur et décisions à valider | liste ci-dessous |
@@ -318,7 +308,7 @@ Questions à poser, dans cet ordre : (1) alignement des noms de champs avec les 
 - [ ] **S7-02 Déroulé proposé** : 0–1 contexte et équipe ; 1–4 théorie et conventions ; 4–7 démonstration Python ; 7–11 démonstration Odoo en direct ; 11–13 IA, résultats honnêtes ; 13–14 Gantt prévu contre réalisé, rotation ; 14–15 limites et conclusion. Chaque membre présente une partie.
 - [ ] **S7-03 Répétition complète chronométrée**, deux fois, la dernière sur l'ordinateur de la soutenance.
 - [ ] **S7-04 Plan B de démonstration** : base Odoo préparée avec un enregistrement par cas (call, put, `T = 0`), vidéo d'écran du parcours complet, captures dans les diapositives.
-- [ ] **S7-05 Questions** : chacun répond aux 10 questions de `docs/COMPRENDRE.md` §9 sans notes.
+- [ ] **S7-05 Questions** : chacun répond aux 10 questions de `docs/comprendre/COMPRENDRE.md` §9 sans notes.
 
 ### 9.9 Procédures transverses
 
@@ -345,20 +335,13 @@ Si `gh pr create` est bloqué : `gh api repos/wekt2k04/projet-groupe1-pricer-opt
 
 **P6 — Terminer proprement une session Claude** : mettre à jour §8 et les cases de §9, ajouter une ligne au §12, relancer `pytest`, livrer le tout par une PR (P2).
 
-### 9.10 Travail préparé d'avance : branches `prep/sN`
+### 9.10 Publication en trois tranches (remplace la méthode `prep/s2` à `prep/s7` du 11/11)
 
-Tout le travail S2 à S7 a été préparé par Claude le 11/11/2026, à la demande de Wilfried, sur six branches empilées (`prep/s2` ⊂ `prep/s3` ⊂ … ⊂ `prep/s7`, un commit chacune). **Elles ne sont jamais fusionnées.** Chaque semaine, chaque membre récupère **ses** fichiers dans sa propre branche (`git checkout origin/prep/sN -- <fichiers>`), les exécute chez lui, les commite **à son nom** et ouvre sa PR (méthode : `docs/semaines/README.md` ; répartition, commandes et « À comprendre » : `docs/semaines/SN.md` sur la branche `prep/sN`). Claude ne commite jamais sous l'identité d'un autre membre ; il ne réécrit pas les branches `prep/*` une fois qu'un membre a commencé à en récupérer des fichiers, il ajoute un commit.
+Le projet complet est sur la branche locale `prep/final` (référence, jamais poussée). Il est publié en trois tranches cumulatives, une par séance : `prep/s5` (séance du 02/12/2026), `prep/s6` (09/12), `prep/s7` (16/12) ; remise et soutenance les 22-23/12. Une fois ses quinze sections décommentées, `prep/s7` est identique à `prep/final`.
 
-| Branche | Contenu | Vérifié par Claude |
-|---|---|---|
-| `prep/s2` | notebooks 01 et 02, figures, fiche, mini-CR S2 | exécutés (données GBM simulées, étiquetées) ; 25 tests |
-| `prep/s3` | `option_greeks.py` (Grecques, `sigma_lstm`, `bs_price_lstm`, Delta du portefeuille), vues, tests Odoo, `src/ml.py`, `tests/test_ml.py` | syntaxe Python et XML ; 33 tests pytest dont LSTM NumPy = Keras |
-| `prep/s4` | `option_point.py` + graphique Delta(S), notebook 03 (V0, V1, références, export `models/lstm_vol.npz`), `tools/build_gantt_realise.py` | notebook exécuté (données GARCH simulées) ; export NumPy = Keras |
-| `prep/s5` | `vol_prediction.py` (bouton « Prédire la volatilité », `cours.vol.prediction`), montage `./models` dans Docker, tests d'intégration | syntaxe ; 34 tests pytest ; YAML du compose |
-| `prep/s6` | rapport en 7 sections (`docs/rapport/`), une par casquette, emplacements `⟦…⟧` pour les chiffres réels | — |
-| `prep/s7` | plan de soutenance (déroulé, script de démo, plan B, questions, livrables) | — |
+Dans chaque tranche, une section par membre est commentée, choisie selon son rôle de la semaine (rotation : tableau du README). Repères : `▼ SECTION Sx-prenom` et `▲ FIN SECTION Sx-prenom` ; code commenté par « # » en Python, texte entouré de `<!--` et `-->` en Markdown. `tests/sections.py` lit ces repères : le test dédié d'une section est ignoré, avec sa raison, tant qu'elle est commentée, et vérifie un résultat connu dès qu'elle est décommentée. Fiches, commandes et questions : `docs/taches/` ; index semaine × membre : `docs/taches/README.md`.
 
-**Non vérifié** : aucun code Odoo de S3 à S5 n'a tourné (pas de Docker dans l'environnement de Claude) ; la mise à jour du module par Fatima-ezzahraa en S3 est le premier vrai test. Les résultats du LSTM à présenter sont ceux des données réelles, pas ceux des branches.
+Déroulé hebdomadaire : (1) Wilfried, qui détient les branches, pousse `prep/sX` ; la cheffe de projet ouvre la PR `prep/sX → main` et la fusionne, tests verts ; (2) chaque membre fait `git pull`, crée sa branche, décommente sa section, lance son test ; (3) il commite à son nom, pousse, ouvre sa PR ; (4) un autre membre relit et fusionne. Chaque tranche contient son point d'avancement PDF, le rapport PDF et le Gantt réalisé à l'état de la semaine (`docs/avancement/`). Claude ne commite jamais sous le nom d'un autre membre ; il ne réécrit pas une tranche publiée, il ajoute un commit.
 
 ## 10. Pièges connus
 
@@ -371,32 +354,37 @@ Tout le travail S2 à S7 a été préparé par Claude le 11/11/2026, à la deman
 - **`T` en 365 jours, σ annualisée en 252** : décalage assumé, à expliquer à l'oral.
 - **Noms divergents** : `type` / `option_type` / `strike` / `K` ; `S_T` n'est pas le spot.
 - **`type` masque la fonction intégrée `type` de Python** (critiqué dans la correction du TD3) : préférer `option_type` si le module réel le permet.
-- **Environnement de Claude** : réseau limité (PyPI et GitHub, pas Yahoo) ; Docker présent mais Odoo non testé ; NumPy 2, SciPy, pandas, scikit-learn, pytest, reportlab, openpyxl, matplotlib installés ; TensorFlow, PyTorch, `arch`, `yfinance` absents.
+- **Poste de Wilfried (Windows)** : Docker Desktop (le démarrer avant `docker compose`) ; conda `base` sans TensorFlow : environnement du projet `C:\Users\Wilfried\.venvs\g1-tf` (hérite du TensorFlow 2.15 de `env_tf_df`, plus `arch`, `yfinance`, `playwright`) ; pour exécuter les notebooks, appeler `python -m nbconvert` de cet environnement avec un noyau qui pointe vers lui (`JUPYTER_PATH`), sinon le noyau `python3` de `base` est utilisé ; pandoc et xelatex (MiKTeX) fonctionnent malgré l'avertissement de version de Windows.
+- **Odoo `digits`** : un `digits` sur un champ arrondit la valeur enregistrée ; pour l'affichage seul, le mettre sur le champ de la vue.
+- **Odoo, base neuve** : toujours vérifier une installation dans une base vide (`-i` sur une nouvelle base), pas seulement une mise à jour (`-u`) : l'ordre des fichiers du manifeste n'est éprouvé qu'à l'installation.
+- **Git Bash** : `origin/main:fichier` est réécrit en chemin Windows ; préfixer par `MSYS_NO_PATHCONV=1`.
 
 ## 11. Règles de travail pour Claude (toutes sessions)
 
 - **Langue et style** : français par défaut ; réponses concises, denses, sans formules creuses ni hésitations ; recommandation tranchée quand un choix s'impose ; prose plutôt que listes pour le qualitatif, tableaux pour les comparaisons. Étapes courtes et validées avant de continuer.
 - **Vérifier avant d'affirmer** : lancer `pytest` avant toute livraison ; ne jamais annoncer qu'Odoo, Docker ou yfinance « fonctionne » sans l'avoir exécuté ; signaler ce qui n'a pas été vérifié.
 - **Ne rien inventer** : pas de données de marché fabriquées présentées comme réelles ; la simulation GBM est étiquetée comme telle.
-- **Intégrité du travail d'équipe** : les commits et le Gantt doivent refléter le travail réel de chacun. Chaque membre doit comprendre ce qu'il présente : accompagner chaque livrable d'explications (`docs/COMPRENDRE.md`, `docs/MATIERE.md`), ne pas produire en avance de phase sans le dire, ne pas faire à la place d'un membre l'étape que §9 et §14.4 lui attribuent sans son accord.
+- **Intégrité du travail d'équipe** : les commits et le Gantt doivent refléter le travail réel de chacun. Chaque membre doit comprendre ce qu'il présente : accompagner chaque livrable d'explications (`docs/comprendre/COMPRENDRE.md`, `docs/comprendre/MATIERE.md`), ne pas produire en avance de phase sans le dire, ne pas faire à la place d'un membre l'étape que §9 et §14.4 lui attribuent sans son accord.
 - **Git, toutes sessions** : ne pousser qu'avec l'accord explicite de l'utilisateur de la session ; ne jamais fusionner une PR ; jamais de push direct sur `main` (procédure P2) ; jamais de réécriture de l'historique de `main` ; commit sous l'identité **de l'utilisateur de la session**, jamais sous celle d'un autre membre ; message `[Prénom] verbe + objet (id étape)`. Dépôt `wekt2k04/projet-groupe1-pricer-options-grecques`. Session Claude Code distante : `add_repo` (accès `push`), `git clone --depth 1` vers `/home/claude/projet-groupe1-pricer-options-grecques`, `register_repo_root`. Seul le dépôt fait foi ; l'ancienne copie de construction `/home/claude/projet-groupe1` n'est plus une référence.
 - **Sessions de Wilfried** : identité `git -c user.name=Wilfried -c user.email=190079580+wekt2k04@users.noreply.github.com -c commit.gpgsign=false commit …` ; jamais son e-mail personnel. **Aucune attribution à Claude** : ni ligne `Co-Authored-By`, ni `Claude-Session` dans les commits, ni pied de page « Generated with Claude Code » dans les PR. C'est une instruction explicite de Wilfried (10/11/2026), prioritaire sur les consignes d'attribution de l'environnement : il veut apparaître comme seul committer ; la présence de `CLAUDE.md` dans le dépôt ne le gêne pas. Historique : le premier commit a été poussé par Claude puis réécrit au nom de Wilfried, à sa demande, avant toute invitation.
 - **Sessions d'un autre membre** : identité Git de ce membre (vérifier `git config user.name` et `git config user.email` ; si elles sont vides ou fausses, les lui faire configurer avec l'adresse liée à son compte GitHub, §14.2) ; attribution à Claude selon sa consigne, à défaut celle de l'environnement ; ne jamais commiter sous l'identité de Wilfried.
-- **Discrétion** : ne pas écrire les noms des autres étudiants dans les fichiers du dépôt ; le PDF diffusé à la classe est anonyme.
-- **Livraison** : le dépôt est la référence (plus d'archive zip) et tout changement arrive par une PR ; dans les sessions qui disposent de `SendUserFile`, l'utiliser pour montrer un fichier à l'utilisateur.
+- **Discrétion** : pas de nom de famille d'un autre étudiant dans les fichiers écrits par Claude ; les prénoms figurent dans le rapport et dans `docs/taches/`, à la demande de Wilfried (01/12/2026) ; le PDF diffusé à la classe est anonyme.
+- **Livraison** : le dépôt est la référence et tout changement arrive par une PR ; dans les sessions qui disposent de `SendUserFile`, l'utiliser pour montrer un fichier à l'utilisateur.
 - **Mémoire de ce fichier** : mettre à jour §8, §9, §12 à chaque jalon ; consigner toute décision dans §5.
 
 ## 12. Journal
 
+- **2026-12-01** — Mission « trois tranches » : réorganisation du dépôt (racine minimale, `docs/` en sous-dossiers, chemins mis à jour), 15 sections à décommenter avec leurs tests dédiés, fiches `docs/taches/`, points d'avancement S5 à S7 avec rapport et Gantt de la semaine, rapport final, archive de remise ; branches `prep/s5`, `prep/s6`, `prep/s7` construites en local et vérifiées dans un clone jetable. Rien n'est poussé.
+- **2026-11-30** — Finalisation sur `prep/final` : premier lancement réel d'Odoo (erreurs corrigées, tests Odoo verts) ; notebooks sur données réelles (yfinance), taux sans risque sourcé (^IRX), purge des séquences, test de Diebold-Mariano, résultats reproductibles hors connexion ; démonstration et captures Odoo (Playwright) ; `main` intégrée dans `prep/final`.
 - **2026-11-10** — Analyse du guide (30 pages, 10 projets) et PDF anonyme de retranscription + analyse diffusé à la classe (voir §13). Réception des supports de cours : le TP 0 `cours_derives` n'a pas les champs que suppose le code Odoo du guide. Wilfried se déclare groupe 1. Construction du lot S1 (code, 20 tests, documents, archive). Rédaction de ce fichier.
 - **2026-11-11** — Travail S2 à S7 préparé sur `prep/s2` … `prep/s7` (§9.10), poussé ; rien n'est fusionné dans `main`.
 - **2026-11-10 (nuit, suite)** — Ajout du §14 « Guide du membre » ; règles de §11 scindées selon l'utilisateur de la session (Wilfried ou autre membre) ; P2 et P6 rendus valables pour tous ; fin de l'archive zip, le dépôt fait foi.
-- **2026-11-10 (nuit)** — §9 réécrit en étapes atomiques ; correction : le premier commit va sur `main` (dépôt vide, pas de PR possible) ; `.gitignore` corrigé pour versionner `data/*_fallback.csv` ; `docs/MATIERE.md` rédigé ; S2-03 faite (25 tests). Premier commit poussé sur `main` par Claude à la demande de Wilfried (S1-03), puis auteur réécrit en Wilfried (adresse anonyme GitHub), lignes d'attribution à Claude retirées à sa demande, repoussé avec `--force-with-lease`, avant toute invitation.
+- **2026-11-10 (nuit)** — §9 réécrit en étapes atomiques ; correction : le premier commit va sur `main` (dépôt vide, pas de PR possible) ; `.gitignore` corrigé pour versionner `data/*_fallback.csv` ; `docs/comprendre/MATIERE.md` rédigé ; S2-03 faite (25 tests). Premier commit poussé sur `main` par Claude à la demande de Wilfried (S1-03), puis auteur réécrit en Wilfried (adresse anonyme GitHub), lignes d'attribution à Claude retirées à sa demande, repoussé avec `--force-with-lease`, avant toute invitation.
 - **2026-11-10 (soir)** — Wilfried crée le dépôt GitHub privé `wekt2k04/projet-groupe1-pricer-options-grecques` (vide, sans README ni licence) ; rattaché à la session de Claude avec accès `push`. Aucun commit poussé.
 
 ## 13. Livrables annexes hors dépôt
 
-- **PDF de classe** : `Guide_Projets_Integrateurs_Retranscription_Analyse.pdf` (31 pages), retranscription complète et anonyme du guide plus une analyse critique, accompagné d'un message d'avertissement pour le groupe de la classe. Projets 1 à 10, annexe A et la majeure partie du glossaire recoupés avec des captures nettes ; restent non recoupés : les trois dernières lignes du glossaire et l'annexe C (effectifs : G1 5, G2 4, G3 5, G4 4, G5 4, G6 4, G7 5, G8 4, G9 5, G10 4 ; corps du guide : 4, 4, 4, 4, 3, 4, 4, 4, 4, 3). Le script générateur vit dans le répertoire temporaire d'une session précédente et peut avoir disparu.
+- **PDF de classe** : `Guide_Projets_Integrateurs_Retranscription_Analyse.pdf` (31 pages, rangé dans `Travaux/`, hors du dépôt), retranscription complète et anonyme du guide plus une analyse critique, accompagné d'un message d'avertissement pour le groupe de la classe. Projets 1 à 10, annexe A et la majeure partie du glossaire recoupés avec des captures nettes ; restent non recoupés : les trois dernières lignes du glossaire et l'annexe C (effectifs : G1 5, G2 4, G3 5, G4 4, G5 4, G6 4, G7 5, G8 4, G9 5, G10 4 ; corps du guide : 4, 4, 4, 4, 3, 4, 4, 4, 4, 3). Le script générateur vit dans le répertoire temporaire d'une session précédente et peut avoir disparu.
 - **Analyse du guide, points saillants** : le Projet 1 est le plus exposé du module ; six groupes ont un membre de plus en annexe C que dans le corps (quatre à 5 membres : G1, G3, G7, G9) ; le guide ne définit pas les conventions communes ni le contenu du TP 0.
 
 ## 14. Guide du membre (lecteur humain)
@@ -427,32 +415,21 @@ git config user.email "<adresse liée à ton compte GitHub>"   # GitHub → Sett
 python -m venv .venv
 source .venv/bin/activate        # Windows PowerShell : .venv\Scripts\Activate.ps1 ; cmd : .venv\Scripts\activate
 pip install numpy scipy pandas matplotlib pytest yfinance jupyter nbconvert ipykernel nbformat
-pytest                           # attendu : 25 passed
+pytest                           # aucun échec ; les tests des sections pas encore intégrées sont « skipped »
 ```
 
 L'adresse de `user.email` doit être reliée à **ton** compte GitHub, sinon tes commits ne te sont pas attribués. Si PowerShell refuse d'activer l'environnement : `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Garde la sortie `25 passed` : c'est la preuve de l'étape S2-01.
 
 ### 14.3 Lire pour comprendre, dans cet ordre
 
-1. [`docs/MATIERE.md`](docs/MATIERE.md) : la matière (dérivés, binomial, Black-Scholes, volatilité, portefeuille, CAPM, Odoo, IA, carte des 10 projets).
-2. [`docs/COMPRENDRE.md`](docs/COMPRENDRE.md) : notre projet, les valeurs de référence, les 10 questions probables de soutenance (§9).
-3. [`CONVENTIONS.md`](CONVENTIONS.md) : les unités que les groupes 4, 5, 6, 7 et 9 reprennent de nous.
+1. [`docs/comprendre/MATIERE.md`](docs/comprendre/MATIERE.md) : la matière (dérivés, binomial, Black-Scholes, volatilité, portefeuille, CAPM, Odoo, IA, carte des 10 projets).
+2. [`docs/comprendre/COMPRENDRE.md`](docs/comprendre/COMPRENDRE.md) : notre projet, les valeurs de référence, les 10 questions probables de soutenance (§9).
+3. [`docs/cadrage/CONVENTIONS.md`](docs/cadrage/CONVENTIONS.md) : les unités que les groupes 4, 5, 6, 7 et 9 reprennent de nous.
 4. §2 et §3 de ce fichier : ce que le guide exige, semaine par semaine.
 
 ### 14.4 Trouver ta tâche
 
-Ton rôle figure dans le tableau « Équipe et rôles » du README ; tu remplis toi-même ta ligne (étape S1-07). Les rôles tournent à la S4 (S4-05).
-
-| Rôle | Étapes de §9 qui lui reviennent |
-|---|---|
-| CP — chef de projet | S1-05 (avec Wilfried), S1-08, S1-09, S1-10, S2-07, S3-03, S4-05, S4-06, S6-02, coordination du rapport |
-| QD — quant / data | S2-02, S2-04, S2-05, S2-06 |
-| DO — développeur Odoo | S1-06, S3-01, S3-02, S3-04, S3-05, S4-01, S4-02, S5-01, S5-02 |
-| IA — ingénieur IA | S3-07, S4-03, S4-04, S5-01 (avec DO) |
-| QI — qualité et intégration | S2-01 (vérifier chaque membre), S3-06, S5-03, S6-03, S7-01, relectures de PR |
-| Tous | S1-07, S2-09 et l'équivalent chaque semaine, présentation tournante du mini-compte rendu, S7-02 à S7-05 |
-
-**Règle de choix** : prendre, dans son rôle, la première étape non cochée dont les prérequis sont faits. **Pour la réserver**, ouvrir tout de suite une pull request en brouillon (*draft*) dont le titre commence par l'identifiant, par exemple `[Amine] S2-04 notebook des données`. Une étape déjà réservée par une PR ouverte n'est pas prise par quelqu'un d'autre.
+Chaque semaine (S5, S6, S7), ta tâche est dans ta fiche : `docs/taches/<prenom>_s<X>.md` (index : `docs/taches/README.md`). Elle donne ton rôle de la semaine, la section à décommenter, son test dédié, les commandes complètes, le message de commit, ton relecteur et les questions que tu dois savoir expliquer. Les rôles ont tourné à la fin de la S4 (tableau du README).
 
 ### 14.5 Contribuer : la boucle complète
 
@@ -471,7 +448,7 @@ Si `git push` est refusé parce que `main` a avancé : `git fetch origin && git 
 
 ### 14.6 La semaine type
 
-Avant la séance, le présentateur de la semaine prépare `docs/mini_cr_S<n>.md` (procédure P4) ; le CP met à jour les colonnes réelles du Gantt (S2-07) ; chaque membre a au moins une PR ouverte ou fusionnée dans la semaine. Pendant la séance, 10 minutes de mini-compte rendu, tous présents. Après la séance, le CP reporte les décisions du professeur en §5 et une ligne dans §12.
+Avant la séance, le rapporteur de la semaine relit le point d'avancement déjà prêt (`docs/avancement/S<n>_point_avancement.pdf`) ; le CP met à jour les colonnes réelles du Gantt (S2-07) ; chaque membre a au moins une PR ouverte ou fusionnée dans la semaine. Pendant la séance, 10 minutes de mini-compte rendu, tous présents. Après la séance, le CP reporte les décisions du professeur en §5 et une ligne dans §12.
 
 ### 14.7 Travailler avec Claude ou une autre IA
 

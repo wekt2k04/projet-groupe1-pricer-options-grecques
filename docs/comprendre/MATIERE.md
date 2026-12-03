@@ -202,7 +202,7 @@ Le guide indique que les groupes 4, 5, 6, 7 et 9 réutilisent `bs_price` et `gre
 | 9 | Deep Hedging | PyTorch, frais de transaction, minimisation de variance | notre Delta comme référence |
 | 10 | Risque systémique (CoVaR) | CoVaR, DCC-GARCH, corrélation dynamique, autoencodeur | aucun |
 
-Deux conséquences pour nous. Nos **conventions d'unités** (`CONVENTIONS.md`) s'imposent à cinq groupes : une erreur chez nous se propage. Et les questions de soutenance des autres groupes portent souvent sur des notions que nous devons aussi maîtriser : parité, Delta, volatilité.
+Deux conséquences pour nous. Nos **conventions d'unités** (`docs/cadrage/CONVENTIONS.md`) s'imposent à cinq groupes : une erreur chez nous se propage. Et les questions de soutenance des autres groupes portent souvent sur des notions que nous devons aussi maîtriser : parité, Delta, volatilité.
 
 **Obligations, rappel de base (*hors supports*, chapitre 1 non fourni)** : prix = somme des flux actualisés au taux actuariel `y` ; **duration de Macaulay** = moyenne des dates de flux pondérée par leur valeur actualisée ; duration modifiée `D/(1 + y)` ; approximation `ΔP/P ≈ −D_mod·Δy`. Le **bootstrap** extrait les taux zéro-coupon maturité par maturité à partir des obligations à coupons.
 

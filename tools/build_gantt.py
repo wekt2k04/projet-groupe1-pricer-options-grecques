@@ -9,7 +9,7 @@ from openpyxl.styles import Alignment, Font, PatternFill, Border, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-OUT = str(pathlib.Path(__file__).resolve().parent.parent / "docs") + "/"
+OUT = str(pathlib.Path(__file__).resolve().parent.parent / "docs" / "gantt") + "/"
 DATES = ["11/11", "18/11", "25/11", "02/12", "09/12", "16/12", "23/12"]   # indicatif : une séance par semaine
 PH = {"Cadrage": "#0072B2", "Python": "#009E73", "Odoo": "#E69F00", "IA": "#CC79A7",
       "Intégration": "#56B4E9", "Rapport": "#7F7F7F"}

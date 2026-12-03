@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Groupe 1, Projet 1 : Grecques dans les vues de cours.option (héritage des vues du TP 0) -->
+<odoo>
+    <record id="view_cours_option_form_greeks" model="ir.ui.view">
+        <field name="name">cours.option.form.greeks</field>
+        <field name="model">cours.option</field>
+        <field name="inherit_id" ref="view_cours_option_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_calculer" string="Calculer" type="object" class="btn-primary"/>
+                </header>
+            </xpath>
+            <!-- Guide : groupes « Paramètres » et « Résultats / Grecques ». Odoo 17 refuse un sélecteur sur
+                 l'attribut string : on vise chaque groupe par un champ qu'il contient. -->
+            <xpath expr="//field[@name='K']/.." position="attributes">
+                <attribute name="string">Paramètres du contrat</attribute>
+            </xpath>
+            <xpath expr="//field[@name='S0']/.." position="attributes">
+                <attribute name="string">Paramètres de marché</attribute>
+            </xpath>
+            <!-- Affichage à 4 décimales (10,4506 ; 30 jours = 0,0822 an). Précision réglée dans la vue et non sur le
+                 champ : un `digits` sur le champ arrondirait aussi la valeur enregistrée, donc le prix. -->
+            <xpath expr="//field[@name='T']" position="attributes">
+                <attribute name="digits">[16, 4]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='bs_price']" position="attributes">
+                <attribute name="digits">[16, 4]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='bs_price']/.." position="after">
+                <group string="Résultats / Grecques">
+                    <group>
+                        <field name="greeks_delta"/>
+                        <field name="greeks_gamma"/>
+                        <field name="greeks_vega"/>
+                    </group>
+                    <group>
+                        <field name="greeks_theta"/>
+                        <field name="greeks_rho"/>
+                        <field name="sigma_lstm"/>
+                        <field name="bs_price_lstm"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_cours_option_tree_greeks" model="ir.ui.view">
+        <field name="name">cours.option.tree.greeks</field>
+        <field name="model">cours.option</field>
+        <field name="inherit_id" ref="view_cours_option_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <field name="bs_price" optional="show" digits="[16, 4]"/>
+                <field name="greeks_delta" optional="show"/>
+                <field name="greeks_gamma" optional="show"/>
+                <field name="greeks_vega" optional="hide"/>
+                <field name="greeks_theta" optional="hide"/>
+                <field name="greeks_rho" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Delta du portefeuille : somme signée des Delta (couverture du portefeuille en actions) -->
+    <record id="view_cours_portfolio_form_delta" model="ir.ui.view">
+        <field name="name">cours.portfolio.form.delta</field>
+        <field name="model">cours.portfolio</field>
+        <field name="inherit_id" ref="view_cours_portfolio_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pct_calls']" position="after">
+                <field name="delta_total"/>
+            </xpath>
+            <xpath expr="//field[@name='option_ids']/tree/field[@name='profit']" position="after">
+                <field name="greeks_delta"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_cours_portfolio_tree_delta" model="ir.ui.view">
+        <field name="name">cours.portfolio.tree.delta</field>
+        <field name="model">cours.portfolio</field>
+        <field name="inherit_id" ref="view_cours_portfolio_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pct_calls']" position="after">
+                <field name="delta_total"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -63,3 +63,30 @@ def historical_volatility(returns, trading_days=JOURS_BOURSE):
 def rolling_realized_vol(returns, window=5, trading_days=JOURS_BOURSE):
     """Volatilité réalisée glissante annualisée (fenêtre de `window` jours)."""
     return returns.rolling(window).std(ddof=1) * np.sqrt(trading_days)
+
+
+# ▼ SECTION S5-wilfried (Quant / data) : taux sans risque continu et séances clôturées
+# def taux_continu(rendement_annuel):
+#     """Taux continu équivalent à un rendement annuel : r = ln(1 + y), en décimal (docs/cadrage/CONVENTIONS.md).
+
+#     Exemple : bon du Trésor US à 13 semaines (^IRX) à 4,147 % → r = ln(1,04147) = 4,063 %.
+#     """
+#     y = np.asarray(rendement_annuel, dtype=float)
+#     if (y <= -1).any():
+#         raise ValueError("Un rendement annuel doit être supérieur à -100 %.")
+#     r = np.log1p(y)
+#     return float(r) if r.ndim == 0 else r
+
+
+# def seances_cloturees(prices, aujourd_hui=None):
+#     """Garde les séances antérieures à aujourd'hui (date de New York) : un cours du jour n'est pas une clôture.
+
+#     `aujourd_hui` (date) sert aux tests ; par défaut, la date courante à New York, où cote AAPL.
+#     """
+#     if aujourd_hui is None:
+#         aujourd_hui = pd.Timestamp.now(tz="America/New_York").tz_localize(None)
+#     dates = pd.DatetimeIndex(prices.index)
+#     if dates.tz is not None:
+#         dates = dates.tz_localize(None)
+#     return prices[dates.normalize() < pd.Timestamp(aujourd_hui).normalize()]
+# ▲ FIN SECTION S5-wilfried

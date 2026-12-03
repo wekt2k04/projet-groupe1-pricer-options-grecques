@@ -1,1 +1,8 @@
-{"S0":93.6809782724,"sigma_hist":0.2404367646,"source":"simulation GBM (donn\u00e9es NON r\u00e9elles)"}
+{
+ "S0": 358.5400085449219,
+ "date": "2026-11-27",
+ "sigma_hist": 0.2896893573528783,
+ "source": "yfinance",
+ "r": 0.04069078474075349,
+ "r_source": "^IRX, bon du Trésor US à 13 semaines (yfinance, 2026-11-27)"
+}

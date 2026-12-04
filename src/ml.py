@@ -25,18 +25,18 @@ def make_dataset_v0(returns, window=FENETRE, vol_window=5):
     return X[..., None], v[window:]
 
 
-▼ SECTION S5-assia (Ingénieure IA) : jeu de données V1, cible strictement future
-def make_dataset_v1(returns, window=FENETRE, horizon=HORIZON):
-    """Variante rigoureuse : X = 30 derniers rendements, y = volatilité annualisée des `horizon` jours SUIVANTS.
+# ▼ SECTION S5-assia (Ingénieure IA) : jeu de données V1, cible strictement future
+# def make_dataset_v1(returns, window=FENETRE, horizon=HORIZON):
+#     """Variante rigoureuse : X = 30 derniers rendements, y = volatilité annualisée des `horizon` jours SUIVANTS.
 
-    La cible n'utilise que des rendements postérieurs à la fenêtre d'entrée : aucune fuite d'information.
-    """
-    r = np.asarray(returns, dtype=float)
-    n = len(r) - window - horizon + 1
-    X = np.stack([r[i:i + window] for i in range(n)])
-    y = np.array([r[i + window:i + window + horizon].std(ddof=1) * np.sqrt(JOURS) for i in range(n)])
-    return X[..., None], y
-▲ FIN SECTION S5-assia
+#     La cible n'utilise que des rendements postérieurs à la fenêtre d'entrée : aucune fuite d'information.
+#     """
+#     r = np.asarray(returns, dtype=float)
+#     n = len(r) - window - horizon + 1
+#     X = np.stack([r[i:i + window] for i in range(n)])
+#     y = np.array([r[i + window:i + window + horizon].std(ddof=1) * np.sqrt(JOURS) for i in range(n)])
+#     return X[..., None], y
+# ▲ FIN SECTION S5-assia
 
 
 def chrono_split(n, train=0.70, val=0.15):

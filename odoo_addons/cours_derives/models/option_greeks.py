@@ -62,6 +62,6 @@ class CoursPortfolioGreeks(models.Model):
             # ▼ SECTION S5-hiba (Développeuse Odoo) : Delta du portefeuille
             # # Acheteur : +Delta ; vendeur : −Delta ; multiplié par la quantité. C'est le nombre d'actions à vendre
             # # (Delta > 0) ou à acheter (Delta < 0) pour couvrir le portefeuille contre une petite variation du spot.
-            # rec.delta_total = sum((1.0 if o.position == "long" else -1.0) * o.quantity * o.greeks_delta
-            #                       for o in rec.option_ids)
+            rec.delta_total = sum((1.0 if o.position == "long" else -1.0) * o.quantity * o.greeks_delta
+                                 for o in rec.option_ids)
             # ▲ FIN SECTION S5-hiba

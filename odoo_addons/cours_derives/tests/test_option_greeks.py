@@ -48,6 +48,17 @@ class TestOptionGreeks(TransactionCase):
         c, p = self._option(), self._option(type="put")
         self.assertAlmostEqual(c.bs_price - p.bs_price, 100.0 - 100.0 * math.exp(-0.05), places=6)
 
+    def test_entrees_non_arrondies(self):
+        if not section_active("S6-hiba"):
+            self.skipTest("section S6-hiba encore commentée (models/option_greeks.py) : voir docs/taches/hiba_s6.md")
+        # Cas AAPL : r et σ à 6 décimales. Odoo arrondit une valeur enregistrée selon `digits` : le prix stocké
+        # doit rester celui de Python, sans arrondi silencieux des entrées.
+        from pricing import bs_price
+        o = self._option(S0=358.54, K=359.0, T=30 / 365, r=0.040633, sigma=0.249722)
+        self.assertAlmostEqual(o.r, 0.040633, places=6)
+        self.assertAlmostEqual(o.sigma, 0.249722, places=6)
+        self.assertAlmostEqual(o.bs_price, float(bs_price(358.54, 359.0, 30 / 365, 0.040633, 0.249722, "call")), places=6)
+
     def test_recalcul_quand_le_spot_change(self):
         o = self._option()
         delta_avant = o.greeks_delta

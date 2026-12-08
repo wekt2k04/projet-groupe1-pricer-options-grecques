@@ -123,3 +123,22 @@ def put_call_parity_gap(C, P, S, K, T, r):
     """Écart à la parité call-put : (C - P) - (S - K e^{-rT}). Nul sans arbitrage."""
     return (np.asarray(C, float) - np.asarray(P, float)
             - (np.asarray(S, float) - np.asarray(K, float) * np.exp(-np.asarray(r, float) * np.asarray(T, float))))
+
+
+# ▼ SECTION S6-wilfried (Quant / data) : Grecques par différences finies
+# def grecques_numeriques(S, K, T, r, sigma, kind="call", h=1e-4):
+#     """Les cinq Grecques par différences finies centrées sur bs_price (validation exigée par le guide).
+
+#     Delta = (V(S+hS) − V(S−hS)) / 2hS ; Gamma = (V(S+hS) − 2V(S) + V(S−hS)) / (hS)² ; Vega, Rho : même
+#     schéma sur σ et r ; Theta = −∂V/∂T (le temps qui passe réduit T). Mêmes unités que greeks().
+#     Sert à vérifier une implémentation analytique, la nôtre ou celle d'un autre groupe.
+#     """
+#     def V(s=S, t=T, taux=r, vol=sigma):
+#         return float(bs_price(s, K, t, taux, vol, kind))
+#     dS = h * S
+#     return {"delta": (V(s=S + dS) - V(s=S - dS)) / (2 * dS),
+#             "gamma": (V(s=S + dS) - 2 * V() + V(s=S - dS)) / dS ** 2,
+#             "vega": (V(vol=sigma + h) - V(vol=sigma - h)) / (2 * h),
+#             "theta": -(V(t=T + h) - V(t=T - h)) / (2 * h),
+#             "rho": (V(taux=r + h) - V(taux=r - h)) / (2 * h)}
+# ▲ FIN SECTION S6-wilfried

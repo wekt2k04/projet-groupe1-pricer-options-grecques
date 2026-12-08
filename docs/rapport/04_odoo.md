@@ -10,11 +10,12 @@ Le modèle du TP 0 contient déjà les entrées (`S0`, `K`, `T`, `r`, `sigma`, `
 
 ![Schéma de base de données tel qu'implémenté (tools/build_schema.py)](../figures/schema_bdd_final.png){width=95%}
 
-Trois erreurs n'apparaissent qu'à l'exécution dans Odoo et ont été corrigées lors de la première installation :
+Quatre erreurs n'apparaissent qu'à l'exécution dans Odoo et ont été corrigées lors de la première installation :
 
 - Odoo 17 refuse qu'une vue héritée repère un groupe par son libellé (`//group[@string='Résultats']`) : on vise désormais le groupe qui contient le champ `bs_price`.
 - Sur une base neuve, une vue héritée doit être chargée après la vue qu'elle étend : le manifeste chargeait l'extension du formulaire du portefeuille avant ce formulaire. L'erreur, invisible lors d'une simple mise à jour du module, est apparue en l'installant dans une base vide ; l'ordre des fichiers a été corrigé.
 - Le paramètre `digits` d'un champ arrondit aussi la valeur enregistrée, pas seulement l'affichage. Imposé à la maturité, il stockait 30 jours sous la forme 0,0822 au lieu de 0,082192 et faussait le prix : la précision d'affichage est réglée dans la vue.
+- Pour la même raison, le TP 0 arrondissait `r` et `sigma` à 4 décimales en base (σ = 0,249673 devenait 0,2497 et r = 0,040691 devenait 0,0407) : le prix du call AAPL valait 10,6005 au lieu de 10,5993. L'extension porte ces champs à 6 décimales, et un test Odoo vérifie désormais que le prix enregistré est celui de Python à 10⁻⁶ près.
 
 ## 4.3 Vues et boutons
 
@@ -30,7 +31,7 @@ Le cas de référence du cours, saisi dans Odoo, redonne les valeurs de Python :
 
 L'option est reliée à une série de prix (`cours.volatility`, ici les 253 dernières clôtures d'AAPL). « Prédire la volatilité » calcule la σ historique de la série (→ prix Black-Scholes) et la σ prévue par le LSTM (→ prix avec σ prédite), affichées côte à côte, et enregistre la prévision dans `cours.vol.prediction`. L'inférence se fait en NumPy à partir de `models/lstm_vol.npz` : l'image Odoo n'a pas besoin de TensorFlow, et `src/ml.py` refait exactement le calcul de Keras : 0,203785 dans les deux cas sur la dernière fenêtre (notebook), identité à 10⁻⁵ près sur des poids quelconques (pytest).
 
-Sur le call AAPL à 30 jours (S0 = 358,54, K = 359, r = 4,07 %) : σ historique sur un an = 24,97 % → prix 10,6005 ; σ prédite par le LSTM pour les 5 prochains jours de bourse = 20,38 % → prix 8,7216 (capture ci-dessous). La même prévision est obtenue dans le notebook (0,203785) : Odoo et Python partagent le même code. Une note dans le formulaire rappelle l'écart d'horizon : ce sont deux estimations à comparer, pas un prix « corrigé ».
+Sur le call AAPL à 30 jours (S0 = 358,54, K = 359, r = 4,07 %) : σ historique sur un an = 24,97 % → prix 10,5993 ; σ prédite par le LSTM pour les 5 prochains jours de bourse = 20,38 % → prix 8,7214 (capture ci-dessous). La même prévision est obtenue dans le notebook (0,203785) : Odoo et Python partagent le même code. Une note dans le formulaire rappelle l'écart d'horizon : ce sont deux estimations à comparer, pas un prix « corrigé ».
 
 ![Bouton « Prédire la volatilité » : prix avec σ historique et avec σ prédite (docs/captures/s5_prediction.png)](../captures/s5_prediction.png){width=90%}
 

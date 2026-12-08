@@ -157,3 +157,17 @@ def test_donnees_volatilite_historique():
     assert historical_volatility(r) == pytest.approx(0.25, rel=0.05)
     rv = rolling_realized_vol(r, window=5)
     assert rv.isna().sum() == 4 and (rv.dropna() >= 0).all()
+
+
+def test_grecques_numeriques_identiques_aux_analytiques():
+    """Section S6-wilfried : les différences finies retrouvent les cinq Grecques analytiques."""
+    from sections import exiger_section
+    exiger_section("src/pricing.py", "S6-wilfried", "docs/taches/wilfried_s6.md")
+    from pricing import grecques_numeriques
+    num = grecques_numeriques(100, 100, 1, 0.05, 0.20, "call")
+    assert num["delta"] == pytest.approx(0.6368, abs=1e-4) and num["rho"] == pytest.approx(53.2325, abs=1e-3)
+    for S, K, T, r, s, kind in [(100, 100, 1, 0.05, 0.2, "call"), (358.54, 359, 30 / 365, 0.0407, 0.29, "put"),
+                                (80, 100, 2, 0.0, 0.35, "call"), (120, 90, 0.25, 0.03, 0.15, "put")]:
+        ana, num = greeks(S, K, T, r, s, kind), grecques_numeriques(S, K, T, r, s, kind)
+        for g in ("delta", "gamma", "vega", "theta", "rho"):
+            assert num[g] == pytest.approx(float(ana[g]), rel=1e-4, abs=1e-6), (g, S, K, T, kind)

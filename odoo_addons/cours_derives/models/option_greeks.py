@@ -20,8 +20,8 @@ class CoursOptionGreeks(models.Model):
     # ▼ SECTION S6-hiba (Développeuse Odoo) : précision des entrées
     # # Le TP 0 déclare r et sigma avec 4 décimales : Odoo arrondit alors la valeur ENREGISTRÉE (σ = 0,24972 devient
     # # 0,2497), donc le prix. 6 décimales rendent cet arrondi négligeable (écart de prix < 10⁻⁴).
-    # r = fields.Float(digits=(16, 6))
-    # sigma = fields.Float(digits=(16, 6))
+    r = fields.Float(digits=(16, 6))
+    sigma = fields.Float(digits=(16, 6))
     # ▲ FIN SECTION S6-hiba
     greeks_delta = fields.Float("Delta", compute="_compute_greeks", store=True, digits=(16, 6))
     greeks_gamma = fields.Float("Gamma", compute="_compute_greeks", store=True, digits=(16, 6))

@@ -20,16 +20,23 @@ def _fr(x, d=4):
 
 
 # ▼ SECTION S7-wilfried (Quant / data) : table des valeurs de référence
-# def table_reference(cas=CAS):
-#     """Tableau Markdown : prix et cinq Grecques du call et du put pour chaque cas (S, K, T, r, σ)."""
-#     lignes = ["| S | K | T | r | σ | Type | Prix | Delta | Gamma | Vega | Theta | Rho |",
-#               "|---|---|---|---|---|---|---|---|---|---|---|---|"]
-#     for S, K, T, r, s in cas:
-#         for kind in ("call", "put"):
-#             g = {k: float(v) for k, v in greeks(S, K, T, r, s, kind).items()}
-#             lignes.append(f"| {S} | {K} | {_fr(T, 2)} | {_fr(r, 2)} | {_fr(s, 2)} | {kind} | {_fr(float(bs_price(S, K, T, r, s, kind)))} "
-#                           f"| {_fr(g['delta'])} | {_fr(g['gamma'])} | {_fr(g['vega'], 3)} | {_fr(g['theta'], 3)} | {_fr(g['rho'], 3)} |")
-#     return "\n".join(lignes)
+def table_reference(cas=CAS):
+    """Présente le prix et les cinq Grecques du call et du put pour chaque cas."""
+    lignes = [
+        "| S | K | T | r | σ | Type | Prix | Delta | Gamma | Vega | Theta | Rho |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for spot, strike, maturite, taux, sigma in cas:
+        parametres = (spot, strike, maturite, taux, sigma)
+        for kind in ("call", "put"):
+            prix = float(bs_price(*parametres, kind))
+            g = greeks(*parametres, kind)
+            lignes.append(
+                f"| {spot} | {strike} | {_fr(maturite, 2)} | {_fr(taux, 2)} | {_fr(sigma, 2)} "
+                f"| {kind} | {_fr(prix)} | {_fr(g['delta'])} | {_fr(g['gamma'])} "
+                f"| {_fr(g['vega'], 3)} | {_fr(g['theta'], 3)} | {_fr(g['rho'], 3)} |"
+            )
+    return "\n".join(lignes)
 # ▲ FIN SECTION S7-wilfried
 
 

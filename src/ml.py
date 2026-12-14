@@ -97,23 +97,23 @@ def qlike(y, yhat):
 
 
 # ▼ SECTION S6-assia (Ingénieure IA) : test de Diebold-Mariano
-# def diebold_mariano(y, pred_a, pred_b, horizon=HORIZON):
-#     """Test de Diebold-Mariano sur la perte quadratique : (statistique, p-valeur bilatérale).
+def diebold_mariano(y, pred_a, pred_b, horizon=HORIZON):
+    """Test de Diebold-Mariano sur la perte quadratique : (statistique, p-valeur bilatérale).
 
-#     d_t = (y − a)² − (y − b)². Statistique < 0 : la prévision a est meilleure que b. Les cibles à `horizon`
-#     jours se chevauchent, d'où une variance de Newey-West à horizon − 1 retards. p-valeur par la loi normale.
-#     """
-#     from math import erf, sqrt
-#     y = np.asarray(y, dtype=float)
-#     d = (y - np.asarray(pred_a)) ** 2 - (y - np.asarray(pred_b)) ** 2
-#     n, dc = len(d), d - d.mean()
-#     var = dc @ dc / n
-#     for k in range(1, horizon):
-#         var += 2 * (1 - k / horizon) * (dc[k:] @ dc[:-k]) / n
-#     if var <= 0:
-#         return 0.0, 1.0
-#     stat = float(d.mean() / sqrt(var / n))
-#     return stat, float(2 * (1 - 0.5 * (1 + erf(abs(stat) / sqrt(2)))))
+    d_t = (y − a)² − (y − b)². Statistique < 0 : la prévision a est meilleure que b. Les cibles à `horizon`
+    jours se chevauchent, d'où une variance de Newey-West à horizon − 1 retards. p-valeur par la loi normale.
+    """
+    from math import erf, sqrt
+    y = np.asarray(y, dtype=float)
+    d = (y - np.asarray(pred_a)) ** 2 - (y - np.asarray(pred_b)) ** 2
+    n, dc = len(d), d - d.mean()
+    var = dc @ dc / n
+    for k in range(1, horizon):
+        var += 2 * (1 - k / horizon) * (dc[k:] @ dc[:-k]) / n
+    if var <= 0:
+        return 0.0, 1.0
+    stat = float(d.mean() / sqrt(var / n))
+    return stat, float(2 * (1 - 0.5 * (1 + erf(abs(stat) / sqrt(2)))))
 # ▲ FIN SECTION S6-assia
 
 

@@ -31,3 +31,17 @@ Bilan au 09/12/2026 (S6) : **18 tâches terminées sur 21**, dont **9 achevées 
 ![Gantt réalisé, état le plus récent (docs/gantt/gantt_realise.png)](../gantt/gantt_realise.png){width=95%}
 -->
 <!-- ▲ FIN SECTION S6-zineb -->
+
+## 7.3 Limites et perspectives
+
+Le modèle de Black-Scholes suppose une volatilité constante, démentie par le smile de volatilité (Projet 7) ; il ignore les dividendes et ne traite que les options européennes (les options américaines relèvent du Projet 4). La prévision de volatilité porte sur 5 jours alors que les options durent souvent plus longtemps, et elle n'a été évaluée que sur une période de test. Perspectives : prévoir la volatilité moyenne jusqu'à l'échéance, valider les modèles sur plusieurs périodes successives, utiliser des données intrajournalières pour mieux mesurer la volatilité réalisée, et calibrer le modèle sur les prix d'options observés (volatilité implicite) quand des données historiques seront disponibles.
+
+## 7.4 Conclusion
+
+<!-- ▼ SECTION S7-zineb (Cheffe de projet) : conclusion -->
+<!--
+Le projet livre un pricer de Black-Scholes prouvé juste par trois vérifications indépendantes : il redonne le cas du cours (call 10,4506, Delta 0,6368), ses Grecques coïncident avec les dérivées numériques, et la parité call-put tient à 10⁻¹⁴ près. Ce pricer est intégré à Odoo 17 par héritage du module du TP 0 : Grecques calculées et stockées, courbe Delta(S), Delta du portefeuille, et un bouton qui appelle le LSTM et affiche côte à côte le prix avec la volatilité historique et le prix avec la volatilité prédite. Sur dix ans de données réelles d'AAPL, le LSTM obtient la plus faible erreur quadratique (RMSE 0,1159 sur le test), mais sans écart significatif avec l'EWMA et le GARCH, qui restent meilleurs selon la QLIKE : nous retenons qu'un réseau de neurones n'apporte pas ici de gain démontrable sur les modèles classiques de volatilité, et nous l'avons écrit tel quel.
+
+Bilan final du Gantt : **21 tâches terminées sur 21**, dont **10 achevées après la semaine prévue**, toutes rattrapées avant la remise. Les groupes 4, 5, 6, 7 et 9 peuvent réutiliser `bs_price` et `greeks` avec les conventions de `docs/cadrage/CONVENTIONS.md`, les valeurs de référence de l'annexe A et le contrôle automatique `tools/qualite.py`. Ce que nous retenons : tester sur une grille de paramètres plutôt que sur un seul exemple, exécuter le code dans Odoo le plus tôt possible, et comparer tout modèle d'IA à des références simples avant de conclure.
+-->
+<!-- ▲ FIN SECTION S7-zineb -->

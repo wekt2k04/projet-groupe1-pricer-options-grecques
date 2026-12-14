@@ -23,3 +23,8 @@ Le rapporteur de la semaine télécharge le point d'avancement déjà prêt (`do
 | S6 (09/12/2026) | Fatima-ezzahraa (Qualité et intégration) | [Relecture croisée des chiffres du rapport](fatima-ezzahraa_s6.md) — `tools/verifier_rapport.py` | `tests/test_verifier_rapport.py::test_verifier_chiffres_rapport` |  |
 | S6 (09/12/2026) | Hiba (Développeuse Odoo) | [Précision des entrées dans Odoo](hiba_s6.md) — `odoo_addons/cours_derives/models/option_greeks.py` | `odoo_addons/cours_derives/tests/test_option_greeks.py (test_entrees_non_arrondies)` |  |
 | S6 (09/12/2026) | Zineb (Cheffe de projet) | [Rapport, section 7.2 : Gantt prévu contre réalisé](zineb_s6.md) — `docs/rapport/07_gestion_projet.md` | `tests/test_rapport_gantt.py::test_bilan_gantt_mi_parcours` |  |
+| S7 (16/12/2026) | Wilfried (Quant / data) | [Annexe A : valeurs de référence pour les autres groupes](wilfried_s7.md) — `tools/valeurs_reference.py` | `tests/test_valeurs_reference.py::test_table_reference` |  |
+| S7 (16/12/2026) | Assia (Ingénieure IA) | [Prévision du jour pour la démonstration](assia_s7.md) — `tools/prevision_du_jour.py` | `tests/test_prevision_du_jour.py::test_prevoir` |  |
+| S7 (16/12/2026) | Fatima-ezzahraa (Qualité et intégration) | [Contrôle de l'archive de remise](fatima-ezzahraa_s7.md) — `tools/verifier_archive.py` | `tests/test_verifier_archive.py::test_verifier_archive` |  |
+| S7 (16/12/2026) | Hiba (Développeuse Odoo) | [Base de démonstration Odoo](hiba_s7.md) — `tools/demo_odoo.py` | `tests/test_demo_odoo.py::test_script_demo` |  |
+| S7 (16/12/2026) | Zineb (Cheffe de projet) | [Rapport, section 7.4 : conclusion](zineb_s7.md) — `docs/rapport/07_gestion_projet.md` | `tests/test_rapport_conclusion.py::test_conclusion` | **rapporteur** |

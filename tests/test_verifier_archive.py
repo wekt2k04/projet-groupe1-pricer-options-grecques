@@ -1,23 +1,54 @@
-"""Section S7-fatima : le contrôle de l'archive trouve les manques et les fichiers à exclure."""
+
 import zipfile
 
 from sections import RACINE, exiger_section
 
 
+def creer_archive(chemin, fichiers):
+    with zipfile.ZipFile(chemin, "w") as archive:
+        for fichier in fichiers:
+            archive.writestr(f"projet-groupe1/{fichier}", "x")
+
+
 def test_verifier_archive(tmp_path):
-    exiger_section("tools/verifier_archive.py", "S7-fatima", "docs/taches/fatima-ezzahraa_s7.md")
+
+    exiger_section(
+        "tools/verifier_archive.py",
+        "S7-fatima",
+        "docs/taches/fatima-ezzahraa_s7.md"
+    )
+
     from verifier_archive import OBLIGATOIRES, verifier_archive
-    bonne = tmp_path / "bonne.zip"
-    with zipfile.ZipFile(bonne, "w") as z:
-        for f in OBLIGATOIRES:
-            z.writestr(f"projet-groupe1/{f}", "x")
-    assert verifier_archive(bonne) == []
-    mauvaise = tmp_path / "mauvaise.zip"
-    with zipfile.ZipFile(mauvaise, "w") as z:
-        for f in OBLIGATOIRES[1:]:
-            z.writestr(f"projet-groupe1/{f}", "x")
-        z.writestr("projet-groupe1/src/__pycache__/pricing.cpython-312.pyc", "x")
-    assert sorted(verifier_archive(mauvaise)) == ["manquant : README.md", "à exclure : src/__pycache__/pricing.cpython-312.pyc"]
-    remise = RACINE / "docs/remise/projet-groupe1-final.zip"
-    if remise.exists():
-        assert verifier_archive(remise) == []                       # l'archive de remise du dépôt est conforme
+
+    # Vérification d'une archive conforme
+    archive_valide = tmp_path / "bonne.zip"
+    creer_archive(archive_valide, OBLIGATOIRES)
+
+    assert verifier_archive(archive_valide) == []
+
+    # Vérification d'une archive contenant des erreurs
+    archive_invalide = tmp_path / "mauvaise.zip"
+
+    fichiers_incomplets = OBLIGATOIRES[1:]
+
+    with zipfile.ZipFile(archive_invalide, "w") as archive:
+        for fichier in fichiers_incomplets:
+            archive.writestr(f"projet-groupe1/{fichier}", "x")
+
+        archive.writestr(
+            "projet-groupe1/src/__pycache__/pricing.cpython-312.pyc",
+            "x"
+        )
+
+    resultat = verifier_archive(archive_invalide)
+
+    assert sorted(resultat) == [
+        "manquant : README.md",
+        "à exclure : src/__pycache__/pricing.cpython-312.pyc"
+    ]
+
+    # Vérification de l'archive finale du dépôt
+    archive_remise = RACINE / "docs/remise/projet-groupe1-final.zip"
+
+    if archive_remise.exists():
+        assert verifier_archive(archive_remise) == []

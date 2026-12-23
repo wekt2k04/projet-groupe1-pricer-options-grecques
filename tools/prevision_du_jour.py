@@ -18,14 +18,14 @@ from pricing import bs_price  # noqa: E402
 
 
 # ▼ SECTION S7-assia (Ingénieure IA) : prévision du jour à partir des derniers cours
-# def prevoir(chemin_prix, chemin_modele):
-#     """Dernier cours, volatilité historique sur un an et volatilité prévue par le LSTM (annualisées, en décimal)."""
-#     prix = pd.read_csv(chemin_prix, parse_dates=["Date"], index_col="Date")["Close"].dropna()
-#     rendements = np.log(prix / prix.shift(1)).dropna().to_numpy()
-#     meta = load_model(chemin_modele)[1]
-#     return {"date": str(prix.index[-1].date()), "spot": float(prix.iloc[-1]), "horizon": meta["horizon"],
-#             "sigma_hist_1an": float(rendements[-252:].std(ddof=1) * np.sqrt(252)),
-#             "sigma_lstm": predict_vol(rendements, chemin_modele)}
+def prevoir(chemin_prix, chemin_modele):
+    """Dernier cours, volatilité historique sur un an et volatilité prévue par le LSTM (annualisées, en décimal)."""
+    prix = pd.read_csv(chemin_prix, parse_dates=["Date"], index_col="Date")["Close"].dropna()
+    rendements = np.log(prix / prix.shift(1)).dropna().to_numpy()
+    meta = load_model(chemin_modele)[1]
+    return {"date": str(prix.index[-1].date()), "spot": float(prix.iloc[-1]), "horizon": meta["horizon"],
+            "sigma_hist_1an": float(rendements[-252:].std(ddof=1) * np.sqrt(252)),
+            "sigma_lstm": predict_vol(rendements, chemin_modele)}
 # ▲ FIN SECTION S7-assia
 
 
